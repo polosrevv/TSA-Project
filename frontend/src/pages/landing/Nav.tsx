@@ -2,37 +2,70 @@ import { useEffect, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router'
 import { Button } from '../../components/Button'
 import { Logo } from '../../components/Logo'
-import sunIcon from '../../assets/icons/sun.svg'
 import { sectionLinks } from './sectionLinks'
 import styles from './Nav.module.css'
 
-/** Id of the section crossing the middle of the screen, if any. */
-function useActiveSection(ids: string[]) {
+const ids = sectionLinks.map((l) => l.href.slice(1))
+
+/**
+ * Id of the section that the middle of the screen is inside, if any.
+ * Measured directly on scroll (once per frame), so it never lags behind.
+ */
+function useActiveSection() {
   const [active, setActive] = useState<string | null>(null)
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) setActive(e.target.id)
-          else setActive((cur) => (cur === e.target.id ? null : cur))
-        }
-      },
-      // A thin band across the middle of the viewport.
-      { rootMargin: '-50% 0px -50% 0px' },
-    )
-    for (const id of ids) {
-      const el = document.getElementById(id)
-      if (el) observer.observe(el)
+    let frame = 0
+    const measure = () => {
+      frame = 0
+      const mid = window.innerHeight / 2
+      const hit = ids.find((id) => {
+        const r = document.getElementById(id)?.getBoundingClientRect()
+        return r && r.top <= mid && r.bottom > mid
+      })
+      setActive(hit ?? null)
     }
-    return () => observer.disconnect()
-  }, [ids])
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(measure)
+    }
+    measure()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
   return active
 }
 
-const ids = sectionLinks.map((l) => l.href.slice(1))
-
 export function Nav() {
-  const active = useActiveSection(ids)
+  const active = useActiveSection()
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  // Close the phone menu with Escape.
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenuOpen(false)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [menuOpen])
+
+  const links = sectionLinks.map((l) => {
+    const isActive = active === l.href.slice(1)
+    return (
+      <a
+        key={l.href}
+        href={l.href}
+        className={isActive ? styles.active : undefined}
+        aria-current={isActive ? 'location' : undefined}
+        style={{ '--line': `var(--line-${l.line})` } as CSSProperties}
+        onClick={() => setMenuOpen(false)}
+      >
+        {l.label}
+      </a>
+    )
+  })
 
   return (
     <header className={styles.nav}>
@@ -40,30 +73,34 @@ export function Nav() {
         <Logo />
       </div>
       <nav aria-label="Sections" className={styles.links}>
-        {sectionLinks.map((l) => (
-          <a
-            key={l.href}
-            href={l.href}
-            className={active === l.href.slice(1) ? styles.active : undefined}
-            aria-current={active === l.href.slice(1) ? 'location' : undefined}
-            style={{ '--line': `var(--line-${l.line})` } as CSSProperties}
-          >
-            {l.label}
-          </a>
-        ))}
+        {links}
       </nav>
       <div className={styles.actions}>
-        {/* Light is the default; dark theme is planned, so the toggle is disabled for now. */}
-        <button type="button" className={styles.theme} disabled aria-label="Switch theme (dark mode coming soon)" title="Dark mode coming soon">
-          <img src={sunIcon} width={18} height={18} alt="" />
-        </button>
         <Link to="/login" className={styles.login}>
           Log in
         </Link>
         <Button to="/signup" size="sm">
           Sign up
         </Button>
+        <button
+          type="button"
+          className={styles.menuButton}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
+          onClick={() => setMenuOpen((o) => !o)}
+        >
+          {menuOpen ? 'Close' : 'Menu'}
+        </button>
       </div>
+
+      {menuOpen && (
+        <nav id="mobile-menu" aria-label="Sections" className={styles.mobileMenu}>
+          {links}
+          <Link to="/login" onClick={() => setMenuOpen(false)}>
+            Log in
+          </Link>
+        </nav>
+      )}
     </header>
   )
 }

@@ -14,18 +14,19 @@ type Row = {
   suggestion: string
   /** Why the model suggests it, in plain words. Teachers should never get a bare number. */
   reason: string
+  /** What the teacher might do instead. Depends on the suggestion, so each student gets their own. */
+  instead: string[]
 }
 
 // The class is in unit 2 (decisions and loops), so every skill and suggestion fits there.
 const rows: Row[] = [
-  { name: 'Ava R.', skill: 'for loops', mastery: 0.86, suggestion: 'Start unit 3: functions', reason: '9 of her last 10 loop answers right' },
-  { name: 'Diego M.', skill: 'if / elif / else', mastery: 0.31, suggestion: 'Review with worked examples', reason: 'Put the elif branches in the wrong order 3 times' },
-  { name: 'Priya S.', skill: 'while loops', mastery: 0.93, suggestion: 'Unlock the quiz game project', reason: 'Steady across two sessions' },
-  { name: 'Noah K.', skill: 'for loops', mastery: 0.62, suggestion: 'Two more practice problems', reason: 'Up 18 points since Monday' },
-  { name: 'Maya L.', skill: 'Booleans', mastery: 0.44, suggestion: 'Check in with her', reason: 'Right on easy questions, wrong on harder ones' },
+  { name: 'Ava R.', skill: 'for loops', mastery: 0.86, suggestion: 'Start unit 3: functions', reason: '9 of her last 10 loop answers right', instead: ['Keep her on loops', 'Give her a challenge set'] },
+  { name: 'Diego M.', skill: 'if / elif / else', mastery: 0.31, suggestion: 'Review with worked examples', reason: 'Put the elif branches in the wrong order 3 times', instead: ['Go over it with him in class', 'Keep practicing as is'] },
+  { name: 'Priya S.', skill: 'while loops', mastery: 0.93, suggestion: 'Unlock the quiz game project', reason: 'Steady across two sessions', instead: ['One more practice set first', 'Skip ahead to unit 3'] },
+  { name: 'Noah K.', skill: 'for loops', mastery: 0.62, suggestion: 'Two more practice problems', reason: 'Up 18 points since Monday', instead: ['Move him on anyway', 'Assign a review set'] },
+  { name: 'Maya L.', skill: 'Booleans', mastery: 0.44, suggestion: 'Check in with her', reason: 'Right on easy questions, wrong on harder ones', instead: ['Assign a review set', 'Pair her with a classmate'] },
 ]
 
-const overrides = ['Assign a review set', 'Keep practicing', 'Move on anyway']
 
 type Decision = { kind: 'approved' } | { kind: 'choosing' } | { kind: 'overridden'; choice: string }
 
@@ -116,7 +117,7 @@ export function DashboardDemo() {
                 )}
                 {d?.kind === 'choosing' && (
                   <div className={styles.choices} role="group" aria-label={`Override for ${r.name}`}>
-                    {overrides.map((o) => (
+                    {r.instead.map((o) => (
                       <button key={o} type="button" onClick={() => set(r.name, { kind: 'overridden', choice: o })}>
                         {o}
                       </button>
@@ -127,7 +128,7 @@ export function DashboardDemo() {
                   </div>
                 )}
                 {(d?.kind === 'approved' || d?.kind === 'overridden') && (
-                  <p className={styles.decision}>
+                  <p className={`${styles.decision} ${d.kind === 'overridden' ? styles.overridden : ''}`}>
                     {d.kind === 'approved' ? 'Approved' : d.choice}
                     <button type="button" className={styles.undo} onClick={() => set(r.name, null)}>
                       Undo

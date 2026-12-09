@@ -94,3 +94,21 @@
     font-size: 17px;
   }
 }
+
+/* Shorter laptop screens (1366x768, 1280x720): tighten so the course card stays in view. */
+@media (max-height: 820px) and (min-width: 901px) {
+  .hero {
+    gap: 14px;
+    padding-top: 8px;
+  }
+  .headline {
+    font-size: 58px;
+  }
+  .sub {
+    font-size: 17px;
+  }
+  .after {
+    gap: 14px;
+    margin-bottom: 8px;
+  }
+}

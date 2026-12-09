@@ -26,6 +26,9 @@
 }
 
 .run {
+  border: none;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease;
   padding: 6px 12px;
   border-radius: 8px;
   background: var(--line-yellow);
@@ -35,6 +38,11 @@
 }
 
 /* Brief "press" when the demo runs the code. */
+.run:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 2px 2px 0 0 var(--on-ink);
+}
+
 .running {
   animation: press 400ms ease-out;
 }

@@ -9,7 +9,6 @@
   box-shadow: var(--shadow-ink);
   text-align: left;
   line-height: 1.35;
-  --unit-line: var(--line-blue);
 }
 
 /* ---------- Assembly on load: every .piece rises in after its --d delay ---------- */
@@ -74,11 +73,21 @@
 }
 
 .badge {
+  display: flex;
+  align-items: center;
+  gap: 7px;
   padding: 7px 14px;
   border-radius: 12px;
   background: var(--paper);
   font-size: 13px;
   font-weight: 600;
+}
+
+.eye {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line-green);
 }
 
 .label {
@@ -162,7 +171,9 @@
 
 /* ---------- Lesson ---------- */
 
-.lesson {
+.lesson,
+.body > aside {
+  /* Grid children default to their content's width; this lets the units strip scroll instead of widening the card. */
   min-width: 0;
 }
 
@@ -298,7 +309,7 @@
   background: var(--unit-line);
   transform-origin: left center;
   animation-name: lineIn;
-  animation-duration: 460ms;
+  animation-duration: 280ms;
   animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
 }
 
@@ -405,6 +416,28 @@
 @media (max-width: 760px) {
   .body {
     grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  /* Units collapse into a swipeable strip so the current lesson sits near the top. */
+  .units {
+    flex-direction: row;
+    gap: 8px;
+    margin-top: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .unit {
+    flex-shrink: 0;
+    height: auto;
+    align-items: center;
+    padding: 8px 12px 8px 8px;
+  }
+  .unitTitle {
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .unitStatus {
+    display: none;
   }
   .header {
     flex-direction: column;

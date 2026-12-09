@@ -45,12 +45,26 @@ export function CodeEditorDemo() {
 
   const fixed = step === 'fix'
 
+  // Any click takes over from autoplay.
+  const goTo = (s: Step) => {
+    setAutoplay(false)
+    setStep(s)
+  }
+  const nextStep = steps[(steps.findIndex((x) => x.id === step) + 1) % steps.length]
+
   return (
     <div className={styles.demo} ref={ref}>
       <div className={styles.editor}>
         <div className={styles.header}>
           <span>for loops: problem 4 of 6</span>
-          <span className={`${styles.run} ${step === 'run' && inView ? styles.running : ''}`}>▶ Run</span>
+          <button
+            type="button"
+            className={`${styles.run} ${step === 'run' && inView ? styles.running : ''}`}
+            onClick={() => goTo(nextStep.id)}
+            aria-label={`Run: go to step ${steps.indexOf(nextStep) + 1}, ${nextStep.label}`}
+          >
+            ▶ Run
+          </button>
         </div>
 
         {/* Only uses Unit 1 and Unit 2 skills: input(), variables, for loops and range(). */}
@@ -90,10 +104,7 @@ export function CodeEditorDemo() {
             role="tab"
             aria-selected={step === s.id}
             className={`${styles.step} ${step === s.id ? styles.stepActive : ''}`}
-            onClick={() => {
-              setAutoplay(false)
-              setStep(s.id)
-            }}
+            onClick={() => goTo(s.id)}
           >
             {i + 1}&nbsp;&nbsp;{s.label}
           </button>

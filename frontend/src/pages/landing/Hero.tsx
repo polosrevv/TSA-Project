@@ -8,7 +8,7 @@ const LINES = ['Learn to code', 'by writing code.']
 const TOTAL = LINES.join('').length
 // Index of each line's first character within the whole headline.
 const STARTS = LINES.map((_, i) => LINES.slice(0, i).join('').length)
-const CHAR_MS = 28
+const CHAR_MS = 24
 
 // The page's one orchestrated moment, all starting on load so the page is never empty:
 //   - the headline types itself like code in an editor
@@ -58,8 +58,8 @@ export function Hero() {
 
       <div className={styles.after}>
         <p className={styles.sub}>
-          Short readings, quick checks and real practice, in a class your teacher runs. Stuck? A tutor nudges you
-          toward the fix.
+          Codify keeps track of what each student knows, skill by skill, and suggests what to practice next. Your
+          teacher stays in charge of every step.
         </p>
         <div className={styles.ctas}>
           <Button to="/signup">Sign up free</Button>

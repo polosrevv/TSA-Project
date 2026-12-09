@@ -62,24 +62,57 @@
   gap: 18px;
 }
 
-.theme {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 20px;
-  border: 1.5px solid var(--ink);
-  background: var(--surface);
-  padding: 0;
-}
-
-.theme:disabled {
-  cursor: not-allowed;
-}
-
 .login {
   font-size: 15px;
   font-weight: 500;
+}
+
+/* Phone menu: hidden on wide screens, where the links sit in the bar. */
+.menuButton {
+  display: none;
+  padding: 8px 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 100px;
+  background: var(--surface);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mobileMenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 8px var(--page-pad) 20px;
+  background: var(--paper);
+  border-bottom: 2px solid var(--ink);
+  animation: drop 180ms ease-out;
+}
+
+.mobileMenu a {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.mobileMenu a:last-child {
+  border-bottom: none;
+}
+
+.mobileMenu a.active {
+  box-shadow: inset 4px 0 0 var(--line);
+  padding-left: 12px;
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
 }
 
 @media (max-width: 900px) {
@@ -89,10 +122,17 @@
   .links {
     display: none;
   }
+  .menuButton {
+    display: block;
+  }
 }
 
 @media (max-width: 480px) {
-  .theme {
+  /* Log in moves into the menu to leave room for Sign up. */
+  .login {
     display: none;
+  }
+  .actions {
+    gap: 10px;
   }
 }

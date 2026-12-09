@@ -262,6 +262,11 @@
   background: var(--line-green);
 }
 
+/* The teacher changed the model's call: a different colour, so it reads differently at a glance. */
+.overridden::before {
+  background: var(--line-yellow);
+}
+
 .undo {
   border: none;
   background: none;

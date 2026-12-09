@@ -33,12 +33,20 @@ const d = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties
 
 export function CourseOverview() {
   return (
-    <figure className={styles.card} style={d(0)} aria-label="Preview of a student's course page">
+    <figure
+      className={styles.card}
+      // The current unit's line colour drives the highlight, the transit line and the "You are here" stop.
+      style={{ ...d(0), '--unit-line': `var(--line-${courseUnits[CURRENT_UNIT - 1].line})` } as CSSProperties}
+      aria-label="Preview of a student's course page"
+    >
       <header className={`${styles.header} ${styles.piece}`} style={d(80)}>
         <p className={styles.course}>
           Intro to Python <span className={styles.period}>Ms. Rivera, period 3</span>
         </p>
-        <p className={styles.badge}>Teacher-led</p>
+        <p className={styles.badge}>
+          <span className={styles.eye} aria-hidden="true" />
+          Student view, preview
+        </p>
       </header>
 
       <div className={styles.body}>
@@ -75,16 +83,16 @@ export function CourseOverview() {
               <li key={s.stop} className={styles.stage} data-state={s.state}>
                 {/* The transit line: a stop per stage, and a segment to the next stop. */}
                 <div className={styles.track}>
-                  <span className={styles.stop} style={d(1150 + i * 420)} />
-                  <span className={styles.stopName} style={d(1150 + i * 420)}>
+                  <span className={styles.stop} style={d(720 + i * 240)} />
+                  <span className={styles.stopName} style={d(720 + i * 240)}>
                     {s.stop}
                   </span>
                   {s.state === 'current' && (
-                    <span className={styles.here} style={d(1150 + i * 420 + 150)}>
+                    <span className={styles.here} style={d(720 + i * 240 + 120)}>
                       You are here
                     </span>
                   )}
-                  {i < stages.length - 1 && <span className={styles.segment} style={d(1200 + i * 420)} />}
+                  {i < stages.length - 1 && <span className={styles.segment} style={d(750 + i * 240)} />}
                 </div>
                 <div className={`${styles.stageCard} ${styles.piece}`} style={d(340 + i * 60)}>
                   <span className={styles.stageTitle}>{s.title}</span>

@@ -29,7 +29,10 @@ function explain(answers: boolean[], series: number[]): string {
   const prev = series[series.length - 2]
   const next = series[series.length - 1]
   const change = Math.abs(pct(next) - pct(prev))
-  const streak = answers.slice(0, -1).filter(Boolean).length
+  const rightBefore = answers.slice(0, -1).filter(Boolean).length
+  // How many wrong answers in a row, ending with this one.
+  let missesInARow = 0
+  for (let i = answers.length - 1; i >= 0 && !answers[i]; i--) missesInARow++
 
   if (correct && prev < READY_AT && next >= READY_AT) {
     return `Up ${change} points, past ${pct(READY_AT)}%. Codify would now suggest moving on, and the teacher makes the call.`
@@ -37,19 +40,28 @@ function explain(answers: boolean[], series: number[]): string {
   if (correct) {
     return `Up ${change} points. Right answers are strong evidence, but a lucky guess is possible, so the estimate never jumps straight to 100%.`
   }
-  if (change <= 10) {
+
+  // Wrong answers. Order matters: the "slip" reading only fits after a strong run.
+  if (answers.length === 1) {
+    return `Down ${change} points. One question isn’t much evidence either way, so the estimate only moves a little.`
+  }
+  if (prev >= 0.65 && change <= 10) {
     return `Down only ${change} points. After a strong run, one miss looks like a slip, not a gap.`
   }
-  if (next < 0.5) {
-    return `Down ${change} points. Misses keep stacking up, so this looks like a real gap and Codify would suggest a review.`
+  if (missesInARow >= 2) {
+    return `Down ${change} points. That’s ${missesInARow} misses in a row, so this looks like a real gap and Codify would suggest a review.`
   }
-  return `Down ${change} points, but not back to zero. One miss counts, without erasing the ${streak} right answer${streak === 1 ? '' : 's'} before it.`
+  if (next < 0.5) {
+    return `Down ${change} points. There isn’t much evidence of this skill yet, so a miss counts for a lot.`
+  }
+  return `Down ${change} points, but not back to zero. One miss counts, without erasing the ${rightBefore} right answer${rightBefore === 1 ? '' : 's'} before it.`
 }
 
 export function ModelSection() {
   const [answers, setAnswers] = useState<boolean[]>(PRESET)
   const [run, setRun] = useState(0) // bumps on reset so the line redraws
-  const [ref, inView] = useInView<HTMLDivElement>(0.4)
+  // Watch the chart itself (not the whole panel, which is very tall on phones) so it draws as soon as it shows.
+  const [ref, inView] = useInView<HTMLDivElement>(0.15)
   const sectionRef = useScrollProgress<HTMLElement>()
 
   const series = trace(answers)
@@ -64,7 +76,8 @@ export function ModelSection() {
   }
 
   // On first reveal the preset line draws in order; later points draw immediately.
-  const delay = (i: number) => (run === 0 && i <= PRESET.length ? i * 160 : 0)
+  const delay = (i: number) => (run === 0 && i <= PRESET.length ? i * 90 : 0)
+  const showingPreset = answers.length === PRESET.length && answers.every((a, i) => a === PRESET[i])
 
   return (
     <section
@@ -95,8 +108,8 @@ export function ModelSection() {
           </p>
         </div>
 
-        <div className={styles.panel} ref={ref}>
-          <div className={styles.chartWrap}>
+        <div className={styles.panel}>
+          <div className={styles.chartWrap} ref={ref}>
             <p className={styles.chartTitle}>
               Estimated mastery of <strong>loops</strong>, after each answer
             </p>
@@ -117,7 +130,7 @@ export function ModelSection() {
                 </g>
               ))}
               <line x1={PAD.l} x2={W - PAD.r} y1={y(READY_AT)} y2={y(READY_AT)} className={styles.readyLine} />
-              <text x={W - PAD.r - 4} y={y(READY_AT) - 8} className={styles.readyText} textAnchor="end">
+              <text x={PAD.l + 8} y={y(READY_AT) - 8} className={styles.readyText}>
                 Ready to move on ({pct(READY_AT)}%)
               </text>
               {Array.from({ length: MAX }, (_, i) => (
@@ -148,7 +161,7 @@ export function ModelSection() {
                     style={{ animationDelay: `${delay(i) + 120}ms` }}
                   />
                 ))}
-              {inView && answers.length === PRESET.length && answers.every((a, i) => a === PRESET[i]) && (
+              {inView && showingPreset && (
                 <g className={styles.note} aria-hidden="true">
                   <path
                     d={`M${x(4) + 120} ${y(series[4]) + 70} C ${x(4) + 70} ${y(series[4]) + 70}, ${x(4) + 30} ${y(series[4]) + 50}, ${x(4) + 14} ${y(series[4]) + 14}`}
@@ -163,6 +176,8 @@ export function ModelSection() {
                 </g>
               )}
             </svg>
+            {/* Phones hide the handwritten note (too small to read), so it becomes a caption. */}
+            {showingPreset && <p className={styles.mobileNote}>One miss pulls the estimate down, but nowhere near zero.</p>}
           </div>
 
           <div className={styles.side}>

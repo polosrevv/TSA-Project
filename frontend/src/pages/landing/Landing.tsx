@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+import { useLocation } from 'react-router'
 import { FeatureSection } from '../../components/FeatureSection'
 import { Nav } from './Nav'
 import { Hero } from './Hero'
@@ -10,6 +12,12 @@ import { JoinBand } from './JoinBand'
 import { Footer } from './Footer'
 
 export default function Landing() {
+  // Links like /#the-model arrive before the sections exist, so scroll once they've rendered.
+  const { hash } = useLocation()
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
+  }, [hash])
+
   return (
     <>
       <Nav />

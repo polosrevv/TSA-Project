@@ -116,6 +116,11 @@
 }
 
 .readyText {
+  /* Dark halo so the chart line can pass behind the label without slicing through it. */
+  paint-order: stroke;
+  stroke: var(--ink);
+  stroke-width: 6px;
+  stroke-linejoin: round;
   fill: var(--line-green);
   font-size: 12px;
   font-weight: 600;
@@ -132,7 +137,7 @@
   stroke-linecap: round;
   stroke-dasharray: 800;
   stroke-dashoffset: 800;
-  animation: draw 380ms ease-out forwards;
+  animation: draw 260ms ease-out forwards;
 }
 
 @keyframes draw {
@@ -172,7 +177,7 @@
 
 /* Handwritten margin note pointing at the dip. */
 .note {
-  animation: noteIn 400ms ease-out 1100ms both;
+  animation: noteIn 300ms ease-out 450ms both;
 }
 
 .note path {
@@ -196,9 +201,20 @@
   }
 }
 
+.mobileNote {
+  display: none;
+}
+
 @media (max-width: 560px) {
   .note {
     display: none;
+  }
+  .mobileNote {
+    display: block;
+    margin-top: 6px;
+    font-family: var(--font-hand);
+    font-size: 20px;
+    color: var(--line-yellow);
   }
 }
 
