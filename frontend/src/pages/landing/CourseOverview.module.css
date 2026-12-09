@@ -2,7 +2,7 @@
   width: 100%;
   max-width: 1252px;
   margin: 0;
-  padding: 18px 22px 26px;
+  padding: 16px 22px 22px;
   background: var(--surface);
   border: 2px solid var(--ink);
   border-radius: 24px;
@@ -56,24 +56,24 @@
 .header {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  padding-bottom: 16px;
+  align-items: center;
+  padding-bottom: 14px;
   border-bottom: 1px solid var(--rule);
 }
 
 .period {
-  font-size: 13px;
+  margin-left: 8px;
+  font-size: 14px;
+  font-weight: 500;
   color: var(--muted);
 }
 
 .course {
-  margin-top: 2px;
   font-size: 19px;
   font-weight: 700;
 }
 
 .badge {
-  margin-top: 3px;
   padding: 7px 14px;
   border-radius: 12px;
   background: var(--paper);
@@ -91,7 +91,7 @@
   display: grid;
   grid-template-columns: 242px 1fr;
   gap: 28px;
-  padding-top: 22px;
+  padding-top: 16px;
 }
 
 .units,
@@ -161,8 +161,8 @@
 }
 
 .lessonTitle {
-  margin-top: 6px;
-  font-size: 29px;
+  margin-top: 4px;
+  font-size: 26px;
   font-weight: 700;
 }
 
@@ -175,7 +175,7 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 15px;
-  margin-top: 18px;
+  margin-top: 12px;
 }
 
 .stage {
@@ -312,8 +312,8 @@
 .stageCard {
   display: flex;
   flex-direction: column;
-  height: 128px;
-  padding: 14px 13px;
+  height: 108px;
+  padding: 12px 13px;
   background: var(--surface);
   border: 1px solid var(--rule);
   border-radius: 12px;
@@ -325,9 +325,9 @@
 }
 
 .stageTitle {
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 700;
-  min-height: 46px;
+  min-height: 42px;
 }
 
 .small {
@@ -351,8 +351,8 @@
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  margin-top: 22px;
-  padding: 14px 20px 12px 18px;
+  margin-top: 14px;
+  padding: 12px 20px 12px 18px;
   border-radius: 12px;
   background: var(--ink);
   color: var(--on-ink);

@@ -38,10 +38,9 @@ export function CourseOverview() {
   return (
     <figure className={styles.card} style={d(0)} aria-label="Preview of a student's course page">
       <header className={`${styles.header} ${styles.piece}`} style={d(80)}>
-        <div>
-          <p className={styles.period}>Period 3</p>
-          <p className={styles.course}>Intro to Python</p>
-        </div>
+        <p className={styles.course}>
+          Intro to Python <span className={styles.period}>Period 3</span>
+        </p>
         <p className={styles.badge}>Teacher-led course</p>
       </header>
 

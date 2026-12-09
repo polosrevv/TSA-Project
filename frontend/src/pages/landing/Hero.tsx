@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router'
 import { Button } from '../../components/Button'
 import { prefersReducedMotion } from '../../hooks/motion'
 import { CourseOverview } from './CourseOverview'
@@ -51,8 +50,8 @@ export function Hero() {
 
       <div className={styles.after}>
         <p className={styles.sub}>
-          A classroom for learning to code, from the first reading to the final build. Read, check your understanding,
-          practice live, then put your skills to work in projects, with an AI tutor when you get stuck.
+          A coding classroom where you read, check your understanding, practice live and build projects, with an AI
+          tutor when you get stuck.
         </p>
         <div className={styles.ctas}>
           <Button to="/signup">Sign up free</Button>
@@ -60,9 +59,6 @@ export function Hero() {
             I have a class code
           </Button>
         </div>
-        <p className={styles.login}>
-          Already have an account? <Link to="/login">Log in</Link>
-        </p>
       </div>
 
       <CourseOverview />

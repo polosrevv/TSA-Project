@@ -2,15 +2,15 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px;
-  padding: 44px var(--page-pad) 80px;
+  gap: 22px;
+  padding: 20px var(--page-pad) 80px;
   text-align: center;
 }
 
 .headline {
   display: flex;
   flex-direction: column;
-  font-size: 80px;
+  font-size: 72px;
   font-weight: 700;
   line-height: 0.98;
   letter-spacing: -0.045em;
@@ -58,11 +58,13 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px;
+  gap: 22px;
+  /* Space between the buttons and the course card. */
+  margin-bottom: 18px;
 }
 
 .sub {
-  max-width: 660px;
+  max-width: 600px;
   font-size: 19px;
   line-height: 1.55;
   color: var(--muted);
@@ -73,21 +75,6 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 16px;
-}
-
-.login {
-  font-size: 15px;
-  color: var(--muted);
-  margin-bottom: 12px;
-}
-
-.login a {
-  font-weight: 600;
-  color: var(--line-blue);
-}
-
-.login a:hover {
-  text-decoration: underline;
 }
 
 @media (max-width: 900px) {
