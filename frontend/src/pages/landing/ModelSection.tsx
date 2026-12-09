@@ -1,0 +1,188 @@
+import { useState } from 'react'
+import { useInView } from '../../hooks/motion'
+import { params, trace } from './bktDemo'
+import { band, bandLabel, READY_AT } from './mastery'
+import styles from './ModelSection.module.css'
+
+// "How Codify decides": a live chart of one student's estimated mastery of loops.
+// Visitors add right or wrong answers and watch the estimate move the way the
+// real model moves, with a plain-language note on why.
+
+const PRESET = [true, true, true, false]
+const MAX = 12
+
+// Chart geometry (SVG user units).
+const W = 720
+const H = 300
+const PAD = { l: 48, r: 20, t: 18, b: 36 }
+const x = (i: number) => PAD.l + (i * (W - PAD.l - PAD.r)) / MAX
+const y = (m: number) => PAD.t + (1 - m) * (H - PAD.t - PAD.b)
+const pct = (m: number) => Math.round(m * 100)
+
+function explain(answers: boolean[], series: number[]): string {
+  if (answers.length === 0) {
+    return `Before any questions, Codify assumes a ${pct(params.start)}% chance the student already knows loops. Add answers to see the estimate update.`
+  }
+  const correct = answers[answers.length - 1]
+  const prev = series[series.length - 2]
+  const next = series[series.length - 1]
+  const change = Math.abs(pct(next) - pct(prev))
+  const streak = answers.slice(0, -1).filter(Boolean).length
+
+  if (correct && prev < READY_AT && next >= READY_AT) {
+    return `Up ${change} points, past ${pct(READY_AT)}%. Codify would now suggest moving on, and the teacher makes the call.`
+  }
+  if (correct) {
+    return `Up ${change} points. Right answers are strong evidence, but a lucky guess is possible, so the estimate never jumps straight to 100%.`
+  }
+  if (change <= 10) {
+    return `Down only ${change} points. After a strong run, one miss looks like a slip, not a gap.`
+  }
+  if (next < 0.5) {
+    return `Down ${change} points. Misses keep stacking up, so this looks like a real gap and Codify would suggest a review.`
+  }
+  return `Down ${change} points, but not back to zero. One miss counts, without erasing the ${streak} right answer${streak === 1 ? '' : 's'} before it.`
+}
+
+export function ModelSection() {
+  const [answers, setAnswers] = useState<boolean[]>(PRESET)
+  const [run, setRun] = useState(0) // bumps on reset so the line redraws
+  const [ref, inView] = useInView<HTMLDivElement>(0.4)
+
+  const series = trace(answers)
+  const current = series[series.length - 1]
+  const b = band(current)
+  const full = answers.length >= MAX
+
+  const add = (correct: boolean) => setAnswers((a) => (a.length >= MAX ? a : [...a, correct]))
+  const reset = () => {
+    setAnswers([])
+    setRun((r) => r + 1)
+  }
+
+  // On first reveal the preset line draws in order; later points draw immediately.
+  const delay = (i: number) => (run === 0 && i <= PRESET.length ? i * 160 : 0)
+
+  return (
+    <section id="the-model" className={styles.section} aria-labelledby="the-model-title">
+      <div className={styles.inner}>
+        <div className={styles.head}>
+          <div>
+            <p className={styles.label}>
+              <span className={styles.bullet} aria-hidden="true" />
+              How Codify decides
+            </p>
+            <h2 id="the-model-title" className={styles.title}>
+              <span>It remembers</span>
+              <span>the whole route.</span>
+            </h2>
+          </div>
+          <p className={styles.body}>
+            Codify keeps a running estimate of what each student knows, skill by skill. Every answer updates it, weighed
+            against everything before. One bad day doesn’t undo weeks of work, and a lucky guess doesn’t skip a lesson.
+          </p>
+        </div>
+
+        <div className={styles.panel} ref={ref}>
+          <div className={styles.chartWrap}>
+            <p className={styles.chartTitle}>
+              Estimated mastery of <strong>loops</strong>, after each answer
+            </p>
+            <svg
+              viewBox={`0 0 ${W} ${H}`}
+              className={styles.chart}
+              role="img"
+              aria-label={`Mastery estimate after ${answers.length} answers: ${pct(current)}%`}
+            >
+              {/* Ready zone */}
+              <rect x={PAD.l} y={y(1)} width={W - PAD.l - PAD.r} height={y(READY_AT) - y(1)} className={styles.readyZone} />
+              {[0, 0.5, 1].map((m) => (
+                <g key={m}>
+                  <line x1={PAD.l} x2={W - PAD.r} y1={y(m)} y2={y(m)} className={styles.grid} />
+                  <text x={PAD.l - 10} y={y(m) + 4} className={styles.axis} textAnchor="end">
+                    {pct(m)}%
+                  </text>
+                </g>
+              ))}
+              <line x1={PAD.l} x2={W - PAD.r} y1={y(READY_AT)} y2={y(READY_AT)} className={styles.readyLine} />
+              <text x={W - PAD.r - 4} y={y(READY_AT) - 8} className={styles.readyText} textAnchor="end">
+                Ready to move on ({pct(READY_AT)}%)
+              </text>
+              {Array.from({ length: MAX }, (_, i) => (
+                <text key={i} x={x(i + 1)} y={H - 12} className={styles.axis} textAnchor="middle">
+                  {i + 1}
+                </text>
+              ))}
+
+              {inView &&
+                series.slice(1).map((m, i) => (
+                  <path
+                    key={`${run}-${i}`}
+                    d={`M${x(i)} ${y(series[i])} L${x(i + 1)} ${y(m)}`}
+                    className={styles.segment}
+                    style={{ animationDelay: `${delay(i + 1)}ms` }}
+                  />
+                ))}
+              {inView &&
+                series.map((m, i) => (
+                  <circle
+                    key={`${run}-p${i}`}
+                    cx={x(i)}
+                    cy={y(m)}
+                    r={i === series.length - 1 ? 9 : 6}
+                    className={`${styles.point} ${i === 0 ? styles.start : answers[i - 1] ? styles.right : styles.wrong} ${
+                      i === series.length - 1 ? styles.latest : ''
+                    }`}
+                    style={{ animationDelay: `${delay(i) + 120}ms` }}
+                  />
+                ))}
+            </svg>
+          </div>
+
+          <div className={styles.side}>
+            <div className={styles.readout}>
+              <span className={styles.big}>{pct(current)}%</span>
+              <span className={`${styles.band} ${styles[b]}`}>{bandLabel[b]}</span>
+            </div>
+            <p className={styles.explain} aria-live="polite">
+              {explain(answers, series)}
+            </p>
+
+            <div className={styles.controls}>
+              <button type="button" className={styles.answer} onClick={() => add(true)} disabled={full}>
+                <span className={`${styles.dot} ${styles.right}`} />
+                Answer correctly
+              </button>
+              <button type="button" className={styles.answer} onClick={() => add(false)} disabled={full}>
+                <span className={`${styles.dot} ${styles.wrong}`} />
+                Answer wrong
+              </button>
+              <button type="button" className={styles.reset} onClick={reset}>
+                Start over
+              </button>
+            </div>
+            {full && <p className={styles.note}>That’s 12 answers. Start over to try another pattern.</p>}
+
+            <details className={styles.details}>
+              <summary>The four numbers behind it</summary>
+              <dl>
+                <dt>{pct(params.start)}%</dt>
+                <dd>chance they already knew it</dd>
+                <dt>{pct(params.learn)}%</dt>
+                <dd>chance they learn it on each try</dd>
+                <dt>{pct(params.guess)}%</dt>
+                <dd>chance a right answer was a lucky guess</dd>
+                <dt>{pct(params.slip)}%</dt>
+                <dd>chance a wrong answer was a slip</dd>
+              </dl>
+              <p>
+                This is Bayesian Knowledge Tracing, our baseline. Codify’s model learns these numbers per skill from real
+                student answers.
+              </p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

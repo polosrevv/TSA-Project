@@ -5,6 +5,7 @@ import { SkillsMarquee } from './SkillsMarquee'
 import { CodeEditorDemo } from './CodeEditorDemo'
 import { ProjectBrief } from './ProjectBrief'
 import { DashboardDemo } from './DashboardDemo'
+import { ModelSection } from './ModelSection'
 import { JoinBand } from './JoinBand'
 import { Footer } from './Footer'
 
@@ -45,6 +46,7 @@ export default function Landing() {
             'Your teacher sets the pace and the projects',
           ]}
         />
+        <ModelSection />
         <FeatureSection
           id="for-teachers"
           background="paper"

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { band, bandLabel, type Band } from './mastery'
 import styles from './DashboardDemo.module.css'
 
 // Interactive preview of the teacher dashboard. The model suggests a next step
@@ -22,11 +23,6 @@ const rows: Row[] = [
   { name: 'Noah K.', skill: 'Testing', mastery: 0.62, suggestion: 'Keep practicing testing', reason: 'Improving, up 18% this week' },
   { name: 'Maya L.', skill: 'Lists', mastery: 0.44, suggestion: 'Add a worked example', reason: 'Correct on easy questions only' },
 ]
-
-// One scale for every mastery bar on the site.
-type Band = 'help' | 'practicing' | 'ready'
-const band = (m: number): Band => (m < 0.5 ? 'help' : m < 0.8 ? 'practicing' : 'ready')
-const bandLabel: Record<Band, string> = { help: 'Needs help', practicing: 'Practicing', ready: 'Ready' }
 
 const overrides = ['Assign a review set', 'Keep practicing', 'Move on anyway']
 
