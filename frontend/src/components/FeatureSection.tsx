@@ -15,7 +15,8 @@ type Props = {
   body: string
   points: string[]
   demo: ReactNode
-  demoSide: 'left' | 'right'
+  /** 'below' stacks the copy on top and gives the demo the full width. */
+  demoSide: 'left' | 'right' | 'below'
   background: 'paper' | 'surface'
 }
 
@@ -24,31 +25,35 @@ export function FeatureSection({ id, label, line, titleLines, body, points, demo
   return (
     <section
       id={id}
-      className={`${styles.section} ${styles[background]} ${demoSide === 'right' ? styles.demoRight : ''}`}
+      className={`${styles.section} ${styles[background]} ${demoSide === 'right' ? styles.demoRight : ''} ${demoSide === 'below' ? styles.stacked : ''}`}
       style={{ '--line': `var(--line-${line})` } as CSSProperties}
       aria-labelledby={`${id}-title`}
     >
       <div className={styles.inner}>
         <div className={styles.demo}>{demo}</div>
         <div className={styles.copy}>
-          <p className={styles.label}>
-            <span className={styles.bullet} aria-hidden="true" />
-            {label}
-          </p>
-          <h2 id={`${id}-title`} className={styles.title}>
-            {titleLines.map((t) => (
-              <span key={t}>{t}</span>
-            ))}
-          </h2>
-          <p className={styles.body}>{body}</p>
-          <ul className={styles.points}>
-            {points.map((point) => (
-              <li key={point}>
-                <img src={checkIcon} width={22} height={22} alt="" />
-                {point}
-              </li>
-            ))}
-          </ul>
+          <div className={styles.head}>
+            <p className={styles.label}>
+              <span className={styles.bullet} aria-hidden="true" />
+              {label}
+            </p>
+            <h2 id={`${id}-title`} className={styles.title}>
+              {titleLines.map((t) => (
+                <span key={t}>{t}</span>
+              ))}
+            </h2>
+          </div>
+          <div className={styles.detail}>
+            <p className={styles.body}>{body}</p>
+            <ul className={styles.points}>
+              {points.map((point) => (
+                <li key={point}>
+                  <img src={checkIcon} width={22} height={22} alt="" />
+                  {point}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

@@ -1,5 +1,5 @@
 .card {
-  max-width: 640px;
+  --cols: 170px 190px minmax(0, 1fr) 260px;
   overflow: hidden;
   background: var(--surface);
   border: 2px solid var(--ink);
@@ -7,12 +7,13 @@
   box-shadow: 8px 8px 0 0 var(--line-green);
 }
 
+/* ---------- Header ---------- */
+
 .header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 16px;
-  padding: 18px 22px;
+  gap: 32px;
+  padding: 18px 24px;
   border-bottom: 2px solid var(--ink);
 }
 
@@ -27,6 +28,28 @@
   color: var(--muted);
 }
 
+.legend {
+  display: flex;
+  gap: 16px;
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
 .code {
   display: flex;
   align-items: center;
@@ -35,8 +58,8 @@
 }
 
 .codeLabel {
-  font-weight: 500;
   font-size: 13px;
+  font-weight: 500;
   color: var(--muted);
 }
 
@@ -48,7 +71,30 @@
   font-family: var(--font-mono);
   font-weight: 700;
   font-size: 13px;
-  letter-spacing: 0.78px;
+  letter-spacing: 0.05em;
+}
+
+/* ---------- Table ---------- */
+
+.columns,
+.row {
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: 24px;
+  align-items: center;
+  padding-inline: 24px;
+}
+
+.columns {
+  padding-block: 10px;
+  border-bottom: 1.5px solid var(--rule);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.columns span:last-child {
+  text-align: right;
 }
 
 .rows {
@@ -58,11 +104,9 @@
 }
 
 .row {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  min-height: 69.5px;
-  padding: 14px 22px;
+  position: relative;
+  min-height: 72px;
+  padding-block: 14px;
   border-bottom: 1.5px solid var(--rule);
 }
 
@@ -70,30 +114,22 @@
   border-bottom: none;
 }
 
-.stuck {
-  background: var(--line-red);
+/* Students who need help get a red edge, not a red row: noticeable, still readable. */
+.flagged {
+  background: var(--paper);
 }
 
-.student {
-  width: 150px;
-  flex-shrink: 0;
+.flagged::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5px;
+  background: var(--line-red);
 }
 
 .name {
-  display: flex;
-  align-items: center;
-  gap: 8px;
   font-size: 15px;
   font-weight: 600;
-}
-
-.stuckPill {
-  padding: 3px 6px;
-  border-radius: 5px;
-  background: var(--line-red);
-  color: var(--on-ink);
-  font-weight: 700;
-  font-size: 11px;
 }
 
 .skill {
@@ -102,19 +138,15 @@
   color: var(--muted);
 }
 
-.stuck .stuckPill {
-  background: var(--ink);
-}
-
-.stuck .skill,
-.stuck .suggestLabel {
-  color: var(--ink);
+.mastery {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .bar {
   position: relative;
-  flex-shrink: 0;
-  width: 84px;
+  flex: 1;
   height: 8px;
   overflow: hidden;
   border-radius: 4px;
@@ -127,64 +159,107 @@
   border-radius: 4px;
 }
 
-.suggestion {
-  flex: 1;
-  min-width: 0;
+.pct {
+  width: 36px;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
 }
 
-.suggestLabel {
-  font-weight: 500;
-  font-size: 11px;
-  color: var(--muted);
+.help {
+  background: var(--line-red);
+}
+
+.practicing {
+  background: var(--line-yellow);
+}
+
+.ready {
+  background: var(--line-green);
 }
 
 .suggestText {
-  margin-top: 2px;
-  font-size: 13.5px;
-  font-weight: 500;
-  white-space: nowrap;
+  font-size: 14.5px;
+  font-weight: 600;
 }
 
-.actions {
+.reason {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---------- Teacher's call ---------- */
+
+.call {
   display: flex;
-  gap: 16px;
+  justify-content: flex-end;
+  gap: 10px;
 }
 
 .approve,
-.override {
-  padding: 7px 13px;
+.override,
+.choices button {
+  padding: 7px 14px;
   border-radius: 100px;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
+  transition: box-shadow 120ms ease;
 }
 
 .approve {
-  border: none;
+  border: 1.5px solid var(--ink);
   background: var(--ink);
   color: var(--on-ink);
 }
 
-.override {
+.override,
+.choices button {
   border: 1.5px solid var(--ink);
   background: var(--surface);
-  padding: 6px 12px;
 }
 
 .approve:hover,
-.override:hover {
+.override:hover,
+.choices button:hover {
   box-shadow: 3px 3px 0 0 var(--line-yellow);
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  animation: pop 180ms ease-out;
+}
+
+.choices button {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+.choices .cancel {
+  border-color: transparent;
+  text-decoration: underline;
 }
 
 .decision {
   display: flex;
   align-items: center;
   gap: 10px;
-  min-width: 176px;
-  justify-content: flex-end;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 600;
-  animation: pop 200ms ease;
+  animation: pop 200ms ease-out;
+}
+
+.decision::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line-green);
 }
 
 .undo {
@@ -192,6 +267,7 @@
   background: none;
   padding: 0;
   font-size: 12px;
+  color: var(--muted);
   text-decoration: underline;
   cursor: pointer;
 }
@@ -199,29 +275,42 @@
 @keyframes pop {
   from {
     opacity: 0;
-    transform: scale(0.92);
+    transform: scale(0.94);
+  }
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 1100px) {
+  .card {
+    --cols: 140px 150px minmax(0, 1fr);
+  }
+  .columns span:last-child {
+    display: none;
+  }
+  .call {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+  .legend {
+    display: none;
   }
 }
 
 @media (max-width: 640px) {
-  .row {
-    flex-wrap: wrap;
-    row-gap: 10px;
-  }
-  /* Suggestion gets its own line; buttons sit under it. */
-  .suggestion {
-    order: 3;
-    flex-basis: 100%;
-  }
-  .suggestText {
-    white-space: normal;
-  }
-  .actions,
-  .decision {
-    order: 4;
-  }
   .header {
-    flex-direction: column;
-    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .columns {
+    display: none;
+  }
+  .row {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 16px;
+  }
+  .suggestion,
+  .call {
+    grid-column: 1 / -1;
   }
 }

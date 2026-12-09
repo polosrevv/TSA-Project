@@ -48,7 +48,7 @@ export default function Landing() {
         <FeatureSection
           id="for-teachers"
           background="paper"
-          demoSide="left"
+          demoSide="below"
           demo={<DashboardDemo />}
           label="For teachers"
           line="green"

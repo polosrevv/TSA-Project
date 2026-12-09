@@ -38,6 +38,33 @@
   gap: 22px;
 }
 
+.head,
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* ---------- Stacked: copy across the top, demo full width below ---------- */
+
+.stacked .inner {
+  flex-direction: column-reverse;
+  align-items: stretch;
+  gap: 56px;
+}
+
+.stacked .demo,
+.stacked .copy {
+  flex-basis: auto;
+}
+
+.stacked .copy {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: end;
+}
+
 .label {
   display: flex;
   align-items: center;
@@ -106,6 +133,10 @@
   .demo,
   .copy {
     flex-basis: auto;
+  }
+  .stacked .copy {
+    grid-template-columns: 1fr;
+    gap: 22px;
   }
   .title {
     font-size: 44px;
