@@ -7,16 +7,20 @@ import styles from './CourseOverview.module.css'
 // lesson's learning cycle on the right (drawn as a transit line), and the unit
 // project below. It mirrors the real flow we'll build: read, check, practice, build.
 //
-// On load the card appears as an exploded 3D view: each layer floats at its own
-// depth, then eases down to a gentle tilt; scrolling flattens it into a normal card.
-// The pieces fade in while the headline types, then the transit line runs to
-// "You are here". Fade timing lives in CSS via --d; depth via --e (see useExplode).
+// The card is a 3D object, driven by one number, --e (0 = flat, 1 = fully exploded):
+//   - on load it opens exploded and settles to an almost-flat resting pose
+//   - when the mouse is over or near it, it tilts toward the cursor and its layers lift apart
+//   - scrolling down flattens it completely
+// The pieces fade in while the headline types (timing via --d in CSS).
 
-const EXPLODE_SCROLL = 420 // px of scrolling to go from resting tilt to flat
-const REST = 0.55 // how exploded the card stays until you scroll
-const INTRO_MS = 1500
+const EXPLODE_SCROLL = 420 // px of scrolling to go from resting pose to flat
+const REST = 0.18 // how exploded the card sits when nothing is happening
+const HOVER = 0.5 // extra lift while the mouse is over the card
+const INTRO_MS = 1400
+const NEAR = 80 // px around the card that still counts as "over" it
+const EASE = 0.12 // how quickly tilt and lift follow the mouse (0..1 per frame)
 
-/** Drives --e (explode), --mx and --my (mouse tilt) on the card, without React re-renders. */
+/** Drives --e (explode), --mx and --my (tilt toward the cursor) on the card, without React re-renders. */
 function useExplode() {
   const ref = useRef<HTMLElement>(null)
   useEffect(() => {
@@ -25,28 +29,60 @@ function useExplode() {
     if (!el || prefersReducedMotion() || window.innerWidth <= 760) return
 
     const start = performance.now()
+    const target = { x: 0, y: 0, hover: 0 }
+    const now = { x: 0, y: 0, hover: 0 }
     let frame = 0
-    const update = () => {
-      const t = Math.min(1, (performance.now() - start - 700) / INTRO_MS) // starts after the pieces fade in
-      const intro = 1 - (t < 0 ? 0 : 1 - (1 - t) ** 3) // ease-out from 1 to 0
+
+    const tick = () => {
+      // Ease the current values toward the mouse target, every frame.
+      now.x += (target.x - now.x) * EASE
+      now.y += (target.y - now.y) * EASE
+      now.hover += (target.hover - now.hover) * EASE
+
+      const t = Math.min(1, (performance.now() - start - 600) / INTRO_MS)
+      const intro = t < 0 ? 1 : (1 - t) ** 3 // 1 → 0, easing out
       const scroll = 1 - Math.min(1, window.scrollY / EXPLODE_SCROLL)
-      el.style.setProperty('--e', String(scroll * (REST + (1 - REST) * intro)))
-      frame = t < 1 ? requestAnimationFrame(update) : 0
+      const e = scroll * Math.min(1, REST + (1 - REST) * intro + HOVER * now.hover)
+
+      el.style.setProperty('--e', e.toFixed(4))
+      el.style.setProperty('--mx', (now.x * scroll).toFixed(4))
+      el.style.setProperty('--my', (now.y * scroll).toFixed(4))
+
+      const settled =
+        t >= 1 &&
+        Math.abs(target.x - now.x) < 0.001 &&
+        Math.abs(target.y - now.y) < 0.001 &&
+        Math.abs(target.hover - now.hover) < 0.001
+      frame = settled ? 0 : requestAnimationFrame(tick)
     }
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update)
+    const wake = () => {
+      if (!frame) frame = requestAnimationFrame(tick)
     }
-    const onMove = (e: PointerEvent) => {
-      el.style.setProperty('--mx', String((e.clientX / window.innerWidth) * 2 - 1))
-      el.style.setProperty('--my', String((e.clientY / window.innerHeight) * 2 - 1))
+
+    const onMove = (ev: PointerEvent) => {
+      const r = el.getBoundingClientRect()
+      const near =
+        ev.clientX > r.left - NEAR && ev.clientX < r.right + NEAR && ev.clientY > r.top - NEAR && ev.clientY < r.bottom + NEAR
+      const clamp = (v: number) => Math.max(-1, Math.min(1, v))
+      target.x = near ? clamp((ev.clientX - (r.left + r.width / 2)) / (r.width / 2)) : 0
+      target.y = near ? clamp((ev.clientY - (r.top + r.height / 2)) / (r.height / 2)) : 0
+      target.hover = near ? 1 : 0
+      wake()
     }
-    frame = requestAnimationFrame(update)
-    window.addEventListener('scroll', onScroll, { passive: true })
+    const onLeave = () => {
+      target.x = target.y = target.hover = 0
+      wake()
+    }
+
+    wake()
+    window.addEventListener('scroll', wake, { passive: true })
     window.addEventListener('pointermove', onMove, { passive: true })
+    document.addEventListener('pointerleave', onLeave)
     return () => {
       cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('scroll', wake)
       window.removeEventListener('pointermove', onMove)
+      document.removeEventListener('pointerleave', onLeave)
     }
   }, [])
   return ref

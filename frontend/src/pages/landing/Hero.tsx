@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Button } from '../../components/Button'
 import { prefersReducedMotion } from '../../hooks/motion'
 import { CourseOverview } from './CourseOverview'
-import { HeroLines } from './HeroLines'
+import { HeroFloaters } from './HeroFloaters'
 import styles from './Hero.module.css'
 
 const LINES = ['Learn to code', 'by writing code.']
@@ -37,7 +37,7 @@ export function Hero() {
 
   return (
     <section className={styles.hero}>
-      <HeroLines />
+      <HeroFloaters />
       {/* Screen readers get the whole headline at once; the typed characters are visual only. */}
       <h1 className={styles.headline} aria-label={LINES.join(' ')}>
         {LINES.map((line, li) => {

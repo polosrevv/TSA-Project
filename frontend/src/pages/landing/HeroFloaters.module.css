@@ -1,0 +1,201 @@
+/* Floating product pieces in the hero margins. Same card language as the rest of
+   the page: ink borders, hard offset shadows, flat colour. */
+
+.floaters {
+  --px: 0;
+  --py: 0;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  text-align: left;
+}
+
+/* Positioned from the page centre so they never drift over the headline. Moves
+   opposite to the mouse, by its own depth, so nearer pieces move more. */
+.floater {
+  position: absolute;
+  top: var(--y);
+  transform: translate(calc(var(--px) * var(--depth) * -1px), calc(var(--py) * var(--depth) * -1px));
+}
+
+.left {
+  right: calc(50% + var(--x));
+}
+
+.right {
+  left: calc(50% + var(--x));
+}
+
+.piece {
+  transform: rotate(var(--tilt));
+  animation: glideIn 700ms cubic-bezier(0.2, 0.9, 0.25, 1) both;
+  animation-delay: var(--delay);
+}
+
+/* Glide in from the nearest page edge. */
+.left .piece {
+  --from: -60px;
+}
+
+.right .piece {
+  --from: 60px;
+}
+
+@keyframes glideIn {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from)) rotate(calc(var(--tilt) * 3));
+  }
+}
+
+/* ---------- The pieces ---------- */
+
+.code,
+.test,
+.hint,
+.mastery,
+.toast,
+.classCode {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 5px 5px 0 0 var(--ink);
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.code {
+  padding: 10px 14px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  box-shadow: 5px 5px 0 0 var(--line-blue);
+}
+
+.kw {
+  color: var(--line-yellow);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+}
+
+.test {
+  padding: 8px 12px 8px 8px;
+  background: var(--surface);
+}
+
+.pass {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--line-green);
+  color: var(--on-ink);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.hint {
+  max-width: 250px;
+  padding: 10px 14px 10px 10px;
+  background: var(--surface);
+  white-space: normal;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.hintIcon,
+.ok {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+}
+
+.hintIcon {
+  background: var(--line-yellow);
+}
+
+.ok {
+  background: var(--line-green);
+  color: var(--on-ink);
+}
+
+.mastery {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  width: 190px;
+  padding: 12px 14px;
+  background: var(--surface);
+  box-shadow: 5px 5px 0 0 var(--line-green);
+}
+
+.mastery p {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font-weight: 600;
+}
+
+.bar {
+  position: relative;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--rule);
+  overflow: hidden;
+}
+
+.bar span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 4px;
+  background: var(--line-green);
+}
+
+.small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.toast {
+  padding: 10px 16px 10px 10px;
+  background: var(--surface);
+  line-height: 1.35;
+}
+
+.classCode {
+  padding: 8px 10px 8px 14px;
+  background: var(--paper);
+}
+
+.classCode .mono {
+  padding: 4px 8px;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  background: var(--surface);
+  font-weight: 700;
+}
+
+/* Short laptop screens: the card sits higher, so the bottom row would slide under it. */
+@media (max-height: 820px) {
+  .low {
+    display: none;
+  }
+}
+
+/* Only where there's real room beside the headline. */
+@media (max-width: 1240px) {
+  .floaters {
+    display: none;
+  }
+}

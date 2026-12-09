@@ -8,8 +8,9 @@
   text-align: center;
 }
 
-/* Everything in the hero sits above the background lines. */
-.hero > :not(svg) {
+/* The headline and buttons sit above the floating pieces. */
+.headline,
+.after {
   position: relative;
   z-index: 1;
 }
