@@ -26,6 +26,14 @@ export function Hero() {
     return () => clearTimeout(id)
   }, [typed, done])
 
+  // The caret blinks for a few seconds after typing, then is removed.
+  const [caretGone, setCaretGone] = useState(false)
+  useEffect(() => {
+    if (!done) return
+    const id = setTimeout(() => setCaretGone(true), 3000)
+    return () => clearTimeout(id)
+  }, [done])
+
   return (
     <section className={styles.hero}>
       {/* Screen readers get the whole headline at once; the typed characters are visual only. */}
@@ -42,7 +50,7 @@ export function Hero() {
                 </span>
               ))}
               {/* When finished, the caret rests after the last character. */}
-              {done && li === LINES.length - 1 && <span className={`${styles.caret} ${styles.caretDone}`} />}
+              {done && !caretGone && li === LINES.length - 1 && <span className={`${styles.caret} ${styles.caretDone}`} />}
             </span>
           )
         })}

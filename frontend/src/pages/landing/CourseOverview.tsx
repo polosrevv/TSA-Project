@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { lineVars, units as courseUnits } from './units'
 import styles from './CourseOverview.module.css'
 
 // Static preview of the student's course view: units on the left, the current
@@ -10,12 +11,11 @@ import styles from './CourseOverview.module.css'
 
 type UnitStatus = 'done' | 'current' | 'upcoming'
 
-const units: { n: number; title: string; status: UnitStatus }[] = [
-  { n: 1, title: 'Python foundations', status: 'done' },
-  { n: 2, title: 'Decisions and loops', status: 'current' },
-  { n: 3, title: 'Functions and data', status: 'upcoming' },
-  { n: 4, title: 'Build with Python', status: 'upcoming' },
-]
+const CURRENT_UNIT = 2
+const units = courseUnits.map((u) => ({
+  ...u,
+  status: (u.n < CURRENT_UNIT ? 'done' : u.n === CURRENT_UNIT ? 'current' : 'upcoming') as UnitStatus,
+}))
 
 const unitStatus: Record<UnitStatus, string> = {
   done: 'Completed',
@@ -54,7 +54,7 @@ export function CourseOverview() {
               <li
                 key={u.n}
                 className={`${styles.unit} ${styles.piece} ${u.status === 'current' ? styles.unitCurrent : ''}`}
-                style={d(180 + i * 50)}
+                style={{ ...d(180 + i * 50), ...lineVars(u.line) } as CSSProperties}
               >
                 <span className={styles.unitNum}>{u.n}</span>
                 <span>

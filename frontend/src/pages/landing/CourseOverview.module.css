@@ -124,7 +124,7 @@
   color: var(--on-ink);
 }
 
-/* Round "line bullet" like a transit route marker. */
+/* Round route bullet in the unit's line colour, same as the skills strip. */
 .unitNum {
   display: grid;
   place-items: center;
@@ -132,9 +132,15 @@
   width: 24px;
   height: 24px;
   border-radius: 12px;
-  border: 1.5px solid currentColor;
+  background: var(--line);
+  color: var(--on-line);
   font-size: 12px;
   font-weight: 700;
+}
+
+.unitCurrent .unitNum {
+  background: var(--on-ink);
+  color: var(--unit-line);
 }
 
 .unitTitle {

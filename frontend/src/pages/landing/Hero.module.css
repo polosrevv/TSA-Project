@@ -42,7 +42,7 @@
 
 /* Once typing ends the caret blinks a few times, then goes away. */
 .caretDone::after {
-  animation: blink 1s steps(1) 3 forwards;
+  animation: blink 1s steps(1) infinite;
 }
 
 @keyframes blink {

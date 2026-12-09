@@ -19,6 +19,9 @@
 }
 
 .sign {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   padding: 9px 16px 9px 10px;
   border: 1.5px solid var(--on-ink);
   border-radius: 10px;
@@ -26,6 +29,19 @@
   font-size: 16px;
   font-weight: 600;
   white-space: nowrap;
+}
+
+/* Round route bullet in the unit's line colour, like a subway line marker. */
+.bullet {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--line);
+  color: var(--on-line);
+  font-size: 12px;
+  font-weight: 700;
 }
 
 @keyframes scroll {
