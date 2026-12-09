@@ -1,0 +1,189 @@
+.demo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 18px;
+  max-width: 620px;
+}
+
+.editor {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--ink);
+  color: var(--on-ink);
+  box-shadow: 8px 8px 0 0 var(--line-blue);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  border-bottom: 1.5px solid var(--on-ink);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.run {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--line-yellow);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.66px;
+}
+
+.code {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 18px 0;
+  font-family: var(--font-mono);
+  font-size: 14.5px;
+  overflow-x: auto;
+}
+
+.line {
+  display: flex;
+  gap: 18px;
+  padding: 4px 18px;
+  white-space: pre;
+  transition: background-color 300ms ease;
+}
+
+.lineNo {
+  font-size: 14px;
+}
+
+.error {
+  background: var(--line-red);
+}
+
+.fixed {
+  background: var(--line-green);
+}
+
+.kw {
+  color: var(--line-yellow);
+}
+
+/* On a coloured line the yellow keywords would clash, so they inherit white. */
+.error .kw,
+.fixed .kw {
+  color: inherit;
+}
+
+.tests {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px;
+  background: var(--on-ink);
+  color: var(--ink);
+}
+
+.testsLabel {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 1.1px;
+}
+
+.test {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+}
+
+.pill {
+  padding: 5px 10px;
+  border-radius: 6px;
+  color: var(--on-ink);
+  font-weight: 700;
+  font-size: 10.5px;
+  letter-spacing: 0.63px;
+}
+
+.pass {
+  background: var(--line-green);
+}
+
+.fail {
+  background: var(--line-red);
+}
+
+.hint {
+  display: flex;
+  gap: 14px;
+  width: min(460px, 100%);
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 250ms ease, transform 250ms ease;
+}
+
+.hintVisible {
+  opacity: 1;
+  transform: none;
+}
+
+.bullet {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 14px;
+  background: var(--line-yellow);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.hintLabel {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.88px;
+  color: var(--muted);
+}
+
+.hintText {
+  margin-top: 4px;
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.steps {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.step {
+  padding: 7px 14px;
+  border: 1.5px solid var(--rule);
+  border-radius: 100px;
+  background: none;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.stepActive {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--on-ink);
+}

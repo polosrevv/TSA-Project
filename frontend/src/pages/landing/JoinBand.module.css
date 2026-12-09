@@ -1,0 +1,99 @@
+.wrap {
+  padding: 40px var(--page-pad) 96px;
+}
+
+.band {
+  max-width: calc(var(--page-max) - 2 * 96px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding: 80px 64px;
+  border-radius: 32px;
+  background: var(--ink);
+  color: var(--on-ink);
+  box-shadow: 10px 10px 0 0 var(--line-yellow);
+  text-align: center;
+}
+
+.title {
+  font-size: 72px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.sub {
+  max-width: 520px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.join {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding-top: 8px;
+}
+
+.input {
+  width: 300px;
+  height: 56px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 100px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.input::placeholder {
+  color: var(--muted);
+  text-transform: none;
+}
+
+.sso {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.teach {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--line-yellow);
+}
+
+.teach:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .band {
+    padding: 56px 24px;
+  }
+  .title {
+    font-size: 44px;
+  }
+  .input {
+    width: 100%;
+  }
+}

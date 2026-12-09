@@ -1,0 +1,36 @@
+.marquee {
+  overflow: hidden;
+  background: var(--ink);
+  padding: 18px 0;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  gap: 14px;
+  margin: 0;
+  padding: 0 0 0 24px;
+  list-style: none;
+  animation: scroll 40s linear infinite;
+}
+
+.marquee:hover .track {
+  animation-play-state: paused;
+}
+
+.sign {
+  padding: 9px 16px 9px 10px;
+  border: 1.5px solid var(--on-ink);
+  border-radius: 10px;
+  color: var(--on-ink);
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@keyframes scroll {
+  /* -50% minus half the gap keeps the two copies perfectly aligned. */
+  to {
+    transform: translateX(calc(-50% - 7px));
+  }
+}

@@ -1,0 +1,62 @@
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 44px var(--page-pad) 80px;
+  text-align: center;
+}
+
+.headline {
+  display: flex;
+  flex-direction: column;
+  font-size: 80px;
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.sub {
+  max-width: 660px;
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.login {
+  font-size: 15px;
+  color: var(--muted);
+  /* The design has a 12px spacer frame + 24px gap before the course card. */
+  margin-bottom: 12px;
+}
+
+.login a {
+  font-weight: 600;
+  color: var(--line-blue);
+}
+
+.login a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .headline {
+    font-size: 56px;
+  }
+}
+
+@media (max-width: 480px) {
+  .headline {
+    font-size: 40px;
+  }
+  .sub {
+    font-size: 17px;
+  }
+}

@@ -1,0 +1,229 @@
+.card {
+  max-width: 640px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 8px 8px 0 0 var(--line-green);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.className {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.meta {
+  margin-top: 2px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.code {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.codeLabel {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 10.5px;
+  letter-spacing: 0.84px;
+  color: var(--muted);
+}
+
+.codeValue {
+  padding: 6px 10px;
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.78px;
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 69.5px;
+  padding: 14px 22px;
+  border-bottom: 1.5px solid var(--rule);
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.stuck {
+  background: var(--line-red);
+}
+
+.student {
+  width: 150px;
+  flex-shrink: 0;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.stuckPill {
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: var(--line-red);
+  color: var(--on-ink);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 9.5px;
+  letter-spacing: 0.57px;
+}
+
+.skill {
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.stuck .skill,
+.stuck .suggestLabel {
+  color: var(--ink);
+}
+
+.bar {
+  position: relative;
+  flex-shrink: 0;
+  width: 84px;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--rule);
+}
+
+.bar span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 4px;
+}
+
+.suggestion {
+  flex: 1;
+  min-width: 0;
+}
+
+.suggestLabel {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 9.5px;
+  letter-spacing: 0.76px;
+  color: var(--muted);
+}
+
+.suggestText {
+  margin-top: 2px;
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  gap: 16px;
+}
+
+.approve,
+.override {
+  padding: 7px 13px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.approve {
+  border: none;
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.override {
+  border: 1.5px solid var(--ink);
+  background: var(--surface);
+  padding: 6px 12px;
+}
+
+.approve:hover,
+.override:hover {
+  box-shadow: 3px 3px 0 0 var(--line-yellow);
+}
+
+.decision {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 176px;
+  justify-content: flex-end;
+  font-size: 13px;
+  font-weight: 600;
+  animation: pop 200ms ease;
+}
+
+.undo {
+  border: none;
+  background: none;
+  padding: 0;
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+@media (max-width: 640px) {
+  .row {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+  /* Suggestion gets its own line; buttons sit under it. */
+  .suggestion {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .suggestText {
+    white-space: normal;
+  }
+  .actions,
+  .decision {
+    order: 4;
+  }
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,23 +1,17 @@
-import { useEffect, useState } from 'react'
-import { getHealth } from './api/client'
-
-type Status = { kind: 'loading' } | { kind: 'ok'; version: string } | { kind: 'down'; error: string }
+import { Route, Routes } from 'react-router'
+import Landing from './pages/landing/Landing'
+import ComingSoon from './pages/ComingSoon'
 
 export default function App() {
-  const [status, setStatus] = useState<Status>({ kind: 'loading' })
-
-  useEffect(() => {
-    getHealth()
-      .then((h) => setStatus({ kind: 'ok', version: h.version }))
-      .catch((e: unknown) => setStatus({ kind: 'down', error: String(e) }))
-  }, [])
-
   return (
-    <main style={{ fontFamily: 'system-ui', padding: 32 }}>
-      <h1>Codify</h1>
-      {status.kind === 'loading' && <p>Checking API…</p>}
-      {status.kind === 'ok' && <p>API is up (v{status.version})</p>}
-      {status.kind === 'down' && <p>API is down: {status.error}</p>}
-    </main>
+    <Routes>
+      <Route path="/" element={<Landing />} />
+      {/* Built in the next feature (auth + class codes). */}
+      <Route path="/signup" element={<ComingSoon title="Sign up" />} />
+      <Route path="/login" element={<ComingSoon title="Log in" />} />
+      <Route path="/join" element={<ComingSoon title="Join a class" />} />
+      <Route path="/teach" element={<ComingSoon title="Create a class" />} />
+      <Route path="*" element={<ComingSoon title="Page not found" />} />
+    </Routes>
   )
 }
