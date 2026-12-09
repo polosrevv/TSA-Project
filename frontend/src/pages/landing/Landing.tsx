@@ -23,28 +23,18 @@ export default function Landing() {
           demo={<CodeEditorDemo />}
           label="Learn by doing"
           line="blue"
-          titleLines={['Write code.', 'Your pace.']}
-          body="Put each reading into practice. Write and run Python in the browser, get instant test results, and use a tutor hint when you need help before building your lesson project."
-          points={[
-            'Runs in your browser, nothing to install',
-            'Instant feedback from real test cases',
-            'Hints that explain the idea without giving away the answer',
-          ]}
+          titleLines={['Get stuck,', 'then get unstuck.']}
+          body="After each reading you solve a few small problems right in the browser. Press Run and the tests show you what works. If you’re stuck, ask for a hint. It points you at the bug and leaves the fix to you."
         />
         <FeatureSection
           id="projects"
           background="surface"
           demoSide="right"
           demo={<ProjectBrief />}
-          label="Build on what you know"
+          label="Projects"
           line="yellow"
-          titleLines={['Small projects.', 'Bigger possibilities.']}
-          body="Each lesson ends with a project using its new skills. Unit projects go further, combining everything from that unit with concepts from earlier ones."
-          points={[
-            'A skill project after each learning cycle',
-            'Unit projects connect new and earlier skills',
-            'Your teacher sets the pace and the projects',
-          ]}
+          titleLines={['Every lesson', 'ends in a project.']}
+          body="Lesson projects are small, like a guess-the-number game. Unit projects are bigger and pull in skills from earlier units too, so nothing you learned gets left behind."
         />
         <ModelSection />
         <FeatureSection
@@ -54,12 +44,12 @@ export default function Landing() {
           demo={<DashboardDemo />}
           label="For teachers"
           line="green"
-          titleLines={['Your classroom.', 'Your direction.']}
-          body="Codify assists, it does not replace you. Assign lessons and projects, see who needs help, and review the model’s suggestions. You decide what happens next."
+          titleLines={['You decide', 'what happens next.']}
+          body="Codify suggests a next step for each student. You can approve it, pick something else, or ignore it. Big moves, like skipping ahead or going back for review, wait for your OK."
           points={[
-            'One class code brings everyone together',
-            'See mastery for every student and skill',
-            'Approve or override every recommendation',
+            'Students join with one class code',
+            'See where each student is, skill by skill',
+            'Every suggestion comes with a reason',
           ]}
         />
         <JoinBand />

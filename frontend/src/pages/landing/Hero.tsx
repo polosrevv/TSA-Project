@@ -4,7 +4,7 @@ import { prefersReducedMotion } from '../../hooks/motion'
 import { CourseOverview } from './CourseOverview'
 import styles from './Hero.module.css'
 
-const LINES = ['Learn it. Practice it.', 'Make it your own.']
+const LINES = ['Learn to code', 'by writing code.']
 const TOTAL = LINES.join('').length
 // Index of each line's first character within the whole headline.
 const STARTS = LINES.map((_, i) => LINES.slice(0, i).join('').length)
@@ -58,8 +58,8 @@ export function Hero() {
 
       <div className={styles.after}>
         <p className={styles.sub}>
-          A coding classroom where you read, check your understanding, practice live and build projects, with an AI
-          tutor when you get stuck.
+          Short readings, quick checks and real practice, in a class your teacher runs. Stuck? A tutor nudges you
+          toward the fix.
         </p>
         <div className={styles.ctas}>
           <Button to="/signup">Sign up free</Button>

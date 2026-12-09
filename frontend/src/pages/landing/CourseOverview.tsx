@@ -17,19 +17,16 @@ const units = courseUnits.map((u) => ({
   status: (u.n < CURRENT_UNIT ? 'done' : u.n === CURRENT_UNIT ? 'current' : 'upcoming') as UnitStatus,
 }))
 
-const unitStatus: Record<UnitStatus, string> = {
-  done: 'Completed',
-  current: 'In progress',
-  upcoming: 'Coming up',
-}
+const unitStatus = (u: (typeof units)[number]) =>
+  u.status === 'done' ? 'Done' : u.status === 'current' ? 'Lesson 3 of 5' : u.n === CURRENT_UNIT + 1 ? 'Up next' : 'Later'
 
 type StopState = 'done' | 'current' | 'next'
 
 const stages: { stop: string; title: string; detail: string; status: string; state: StopState }[] = [
-  { stop: 'Read', title: 'How loops work', detail: 'Short reading with examples', status: 'Completed', state: 'done' },
-  { stop: 'Check', title: 'Check your understanding', detail: 'Questions on the reading', status: '4 of 4 correct', state: 'done' },
-  { stop: 'Practice', title: 'Write and run Python', detail: 'Live feedback as you work', status: 'Continue practice', state: 'current' },
-  { stop: 'Build', title: 'Number guessing game', detail: 'A project using loops', status: 'After practice', state: 'next' },
+  { stop: 'Read', title: 'Counting with range()', detail: 'Short reading, 3 examples', status: 'Done', state: 'done' },
+  { stop: 'Check', title: 'Quick check', detail: '5 questions on the reading', status: '4 of 5 right', state: 'done' },
+  { stop: 'Practice', title: 'Loop practice', detail: '6 problems you run in the browser', status: 'On problem 4 of 6', state: 'current' },
+  { stop: 'Build', title: 'Guess the number', detail: 'A small game that uses loops', status: 'Unlocks after practice', state: 'next' },
 ]
 
 const d = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties
@@ -39,9 +36,9 @@ export function CourseOverview() {
     <figure className={styles.card} style={d(0)} aria-label="Preview of a student's course page">
       <header className={`${styles.header} ${styles.piece}`} style={d(80)}>
         <p className={styles.course}>
-          Intro to Python <span className={styles.period}>Period 3</span>
+          Intro to Python <span className={styles.period}>Ms. Rivera, period 3</span>
         </p>
-        <p className={styles.badge}>Teacher-led course</p>
+        <p className={styles.badge}>Teacher-led</p>
       </header>
 
       <div className={styles.body}>
@@ -59,7 +56,7 @@ export function CourseOverview() {
                 <span className={styles.unitNum}>{u.n}</span>
                 <span>
                   <span className={styles.unitTitle}>{u.title}</span>
-                  <span className={styles.unitStatus}>{unitStatus[u.status]}</span>
+                  <span className={styles.unitStatus}>{unitStatus(u)}</span>
                 </span>
               </li>
             ))}
@@ -68,9 +65,9 @@ export function CourseOverview() {
 
         <div className={styles.lesson}>
           <div className={styles.piece} style={d(260)}>
-            <p className={styles.label}>Unit 2, lesson 3</p>
-            <p className={styles.lessonTitle}>Make it repeat with loops</p>
-            <p className={styles.lessonSub}>Read the idea. Check it. Try it. Build something with it.</p>
+            <p className={styles.label}>Unit 2, lesson 3 of 5</p>
+            <p className={styles.lessonTitle}>Repeat with for loops</p>
+            <p className={styles.lessonSub}>Use for and range() to run the same code a set number of times.</p>
           </div>
 
           <ol className={styles.stages}>
@@ -101,10 +98,10 @@ export function CourseOverview() {
           <div className={`${styles.project} ${styles.piece}`} style={d(580)}>
             <div>
               <p className={styles.projectEyebrow}>Unit 2 project</p>
-              <p className={styles.projectTitle}>Build an interactive quiz</p>
-              <p className={styles.projectSub}>Uses loops, conditionals and everything from unit 1</p>
+              <p className={styles.projectTitle}>Build a quiz game</p>
+              <p className={styles.projectSub}>Uses if/else and loops from this unit, plus input() and strings from unit 1</p>
             </div>
-            <p className={styles.projectStatus}>Your teacher assigns it next</p>
+            <p className={styles.projectStatus}>Opens after lesson 5</p>
           </div>
         </div>
       </div>

@@ -16,6 +16,8 @@
 
   --font-sans: 'Geist Variable', system-ui, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+  /* Handwriting, used only for the odd margin note, like a teacher marking up a whiteboard. */
+  --font-hand: 'Caveat Variable', cursive;
 
   /* Hard offset shadows are part of the look (no blur). */
   --shadow-ink: 8px 8px 0 0 var(--ink);

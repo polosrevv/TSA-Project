@@ -27,7 +27,8 @@ export function SkillsMarquee() {
             <span className={styles.bullet} aria-label={`Unit ${s.unit}`}>
               {s.unit}
             </span>
-            {s.skill}
+            {/* Python syntax (print(), range(), def) is set in the code font. */}
+            <span className={/[()]|^def$/.test(s.skill) ? styles.code : undefined}>{s.skill}</span>
           </li>
         ))}
       </ul>

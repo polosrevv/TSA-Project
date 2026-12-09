@@ -170,6 +170,38 @@
   background: var(--line-red);
 }
 
+/* Handwritten margin note pointing at the dip. */
+.note {
+  animation: noteIn 400ms ease-out 1100ms both;
+}
+
+.note path {
+  fill: none;
+  stroke: var(--line-yellow);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.note text {
+  fill: var(--line-yellow);
+  font-family: var(--font-hand);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+@keyframes noteIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .note {
+    display: none;
+  }
+}
+
 .latest {
   stroke: var(--on-ink);
 }

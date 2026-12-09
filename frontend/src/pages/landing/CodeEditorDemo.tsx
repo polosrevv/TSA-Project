@@ -16,9 +16,13 @@ const steps: { id: Step; label: string }[] = [
 const STEP_MS = 3000
 
 const cards: Record<Step, { icon: string; label: string; text: string }> = {
-  run: { icon: '▶', label: 'Running your code', text: 'Checking it against 2 tests. One of them fails.' },
-  hint: { icon: '!', label: 'Hint from your tutor', text: 'Your loop stops one step early. Look at where range() ends.' },
-  fix: { icon: '✓', label: 'All tests pass', text: 'Your loop now visits every number. Next stop: the guessing game project.' },
+  run: { icon: '▶', label: 'Running your code', text: 'Checking it against 2 tests. The second one fails.' },
+  hint: {
+    icon: '!',
+    label: 'Hint from your tutor',
+    text: 'Try n = 4 by hand. Which numbers does your loop actually add? range() stops before its end number.',
+  },
+  fix: { icon: '✓', label: 'Both tests pass', text: 'range(1, n + 1) includes n, so 1 + 2 + 3 + 4 = 10. Nice.' },
 }
 
 // Keywords are highlighted yellow, as in the design.
@@ -45,30 +49,25 @@ export function CodeEditorDemo() {
     <div className={styles.demo} ref={ref}>
       <div className={styles.editor}>
         <div className={styles.header}>
-          <span>Loops, problem 4 of 6</span>
+          <span>for loops: problem 4 of 6</span>
           <span className={`${styles.run} ${step === 'run' && inView ? styles.running : ''}`}>▶ Run</span>
         </div>
 
+        {/* Only uses Unit 1 and Unit 2 skills: input(), variables, for loops and range(). */}
         <pre className={styles.code} aria-label="Python code">
-          <Line n={1}>
-            <K>def</K> total(nums):
-          </Line>
-          <Line n={2}>{'    result = 0'}</Line>
+          <Line n={1}>n = int(input("Add up to: "))</Line>
+          <Line n={2}>total = 0</Line>
           <Line n={3} state={fixed ? 'fixed' : 'error'}>
-            {'    '}
-            <K>for</K> i <K>in</K> {fixed ? 'range(len(nums)):' : 'range(len(nums) - 1):'}
+            <K>for</K> i <K>in</K> {fixed ? 'range(1, n + 1):' : 'range(1, n):'}
           </Line>
-          <Line n={4}>{'        result += nums[i]'}</Line>
-          <Line n={5}>
-            {'    '}
-            <K>return</K> result
-          </Line>
+          <Line n={4}>{'    total += i'}</Line>
+          <Line n={5}>print(total)</Line>
         </pre>
 
         <div className={styles.tests} aria-live="polite">
           <p className={styles.testsLabel}>Tests</p>
-          <TestRow pass call="total([])" result="0" />
-          <TestRow pass={fixed} call="total([1, 2, 3, 4])" result={fixed ? '10' : 'expected 10, got 6'} />
+          <TestRow pass call="input 0" result="prints 0" />
+          <TestRow pass={fixed} call="input 4" result={fixed ? 'prints 10' : 'expected 10, got 6'} />
         </div>
       </div>
 

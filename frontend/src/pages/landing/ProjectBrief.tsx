@@ -3,24 +3,23 @@ import styles from './ProjectBrief.module.css'
 // Example cumulative unit project: shows how a project combines skills from the
 // current unit with skills from earlier units.
 const sources = [
-  { label: 'From unit 1', skills: 'Variables, strings, input', use: 'Store questions and player answers' },
-  { label: 'From unit 2', skills: 'Conditionals and loops', use: 'Check answers and repeat rounds' },
+  { label: 'From unit 1', skills: 'input() and strings', use: 'Ask each question and read the answer' },
+  { label: 'From unit 2', skills: 'if / else and loops', use: 'Check answers, keep score, play again' },
 ]
 
-const steps = ['Plan', 'Build', 'Test', 'Submit for review']
+const steps = ['Plan', 'Build', 'Test', 'Hand in']
 
 export function ProjectBrief() {
   return (
     <article className={styles.brief} aria-label="Example unit project brief">
       <header className={styles.header}>
         <p className={styles.eyebrow}>Unit 2 project</p>
-        <p className={styles.badge}>Assigned by your teacher</p>
+        <p className={styles.badge}>Assigned by Ms. Rivera</p>
       </header>
-      <h3 className={styles.title}>Build an interactive quiz</h3>
+      <h3 className={styles.title}>Build a quiz game</h3>
       <p className={styles.sub}>
-        Ask questions, check answers, and keep score.
-        <br />
-        Turn a unit of learning into something that works.
+        Ask the player five questions, tell them if they got each one right, and show their score at the end.
+        Then ask if they want another go.
       </p>
       <div className={styles.sources}>
         {sources.map((s) => (
@@ -37,7 +36,7 @@ export function ProjectBrief() {
           <li key={s}>{s}</li>
         ))}
       </ol>
-      <p className={styles.note}>Feedback from your teacher guides the next revision.</p>
+      <p className={styles.note}>Ms. Rivera leaves comments on what you hand in, and you can improve it before it’s graded.</p>
     </article>
   )
 }

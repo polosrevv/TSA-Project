@@ -15,7 +15,8 @@ type Props = {
   /** Each string renders on its own line, matching the two-line headings in the design. */
   titleLines: string[]
   body: string
-  points: string[]
+  /** Optional short list; most sections read better without one. */
+  points?: string[]
   demo: ReactNode
   /** 'below' stacks the copy on top and gives the demo the full width. */
   demoSide: 'left' | 'right' | 'below'
@@ -50,14 +51,16 @@ export function FeatureSection({ id, label, line, titleLines, body, points, demo
           </div>
           <div className={styles.detail}>
             <p className={styles.body}>{body}</p>
-            <ul className={styles.points}>
-              {points.map((point) => (
-                <li key={point}>
-                  <img src={checkIcon} width={22} height={22} alt="" />
-                  {point}
-                </li>
-              ))}
-            </ul>
+            {points && (
+              <ul className={styles.points}>
+                {points.map((point) => (
+                  <li key={point}>
+                    <img src={checkIcon} width={22} height={22} alt="" />
+                    {point}
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
       </div>

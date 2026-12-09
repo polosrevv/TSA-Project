@@ -16,12 +16,13 @@ type Row = {
   reason: string
 }
 
+// The class is in unit 2 (decisions and loops), so every skill and suggestion fits there.
 const rows: Row[] = [
-  { name: 'Ava R.', skill: 'Loops', mastery: 0.86, suggestion: 'Move on to functions', reason: '9 of her last 10 answers correct' },
-  { name: 'Diego M.', skill: 'Conditionals', mastery: 0.31, suggestion: 'Review conditionals', reason: 'Same elif mistake 3 times in a row' },
-  { name: 'Priya S.', skill: 'Scope', mastery: 0.95, suggestion: 'Start recursion', reason: 'Scope mastered across 2 sessions' },
-  { name: 'Noah K.', skill: 'Testing', mastery: 0.62, suggestion: 'Keep practicing testing', reason: 'Improving, up 18% this week' },
-  { name: 'Maya L.', skill: 'Lists', mastery: 0.44, suggestion: 'Add a worked example', reason: 'Correct on easy questions only' },
+  { name: 'Ava R.', skill: 'for loops', mastery: 0.86, suggestion: 'Start unit 3: functions', reason: '9 of her last 10 loop answers right' },
+  { name: 'Diego M.', skill: 'if / elif / else', mastery: 0.31, suggestion: 'Review with worked examples', reason: 'Put the elif branches in the wrong order 3 times' },
+  { name: 'Priya S.', skill: 'while loops', mastery: 0.93, suggestion: 'Unlock the quiz game project', reason: 'Steady across two sessions' },
+  { name: 'Noah K.', skill: 'for loops', mastery: 0.62, suggestion: 'Two more practice problems', reason: 'Up 18 points since Monday' },
+  { name: 'Maya L.', skill: 'Booleans', mastery: 0.44, suggestion: 'Check in with her', reason: 'Right on easy questions, wrong on harder ones' },
 ]
 
 const overrides = ['Assign a review set', 'Keep practicing', 'Move on anyway']
@@ -46,7 +47,7 @@ export function DashboardDemo() {
         <div>
           <p className={styles.className}>Intro to Python, period 3</p>
           <p className={styles.meta}>
-            24 students, {needsHelp} need help today
+            27 students, {needsHelp} need help today
           </p>
         </div>
         <ul className={styles.legend} aria-label="Mastery scale">

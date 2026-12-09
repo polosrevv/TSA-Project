@@ -83,13 +83,15 @@ export function ModelSection() {
               How Codify decides
             </p>
             <h2 id="the-model-title" className={styles.title}>
-              <span>It remembers</span>
-              <span>the whole route.</span>
+              <span>One wrong answer</span>
+              <span>won’t undo</span>
+              <span>three right ones.</span>
             </h2>
           </div>
           <p className={styles.body}>
-            Codify keeps a running estimate of what each student knows, skill by skill. Every answer updates it, weighed
-            against everything before. One bad day doesn’t undo weeks of work, and a lucky guess doesn’t skip a lesson.
+            For every skill, Codify keeps an estimate of how well each student knows it and updates it after each
+            answer. New answers are weighed against everything before them, so a careless mistake doesn’t send anyone
+            backwards and a lucky guess doesn’t push anyone ahead. Try it below.
           </p>
         </div>
 
@@ -146,6 +148,20 @@ export function ModelSection() {
                     style={{ animationDelay: `${delay(i) + 120}ms` }}
                   />
                 ))}
+              {inView && answers.length === PRESET.length && answers.every((a, i) => a === PRESET[i]) && (
+                <g className={styles.note} aria-hidden="true">
+                  <path
+                    d={`M${x(4) + 120} ${y(series[4]) + 70} C ${x(4) + 70} ${y(series[4]) + 70}, ${x(4) + 30} ${y(series[4]) + 50}, ${x(4) + 14} ${y(series[4]) + 14}`}
+                  />
+                  <path d={`M${x(4) + 12} ${y(series[4]) + 26} L${x(4) + 14} ${y(series[4]) + 14} L${x(4) + 25} ${y(series[4]) + 19}`} />
+                  <text x={x(4) + 128} y={y(series[4]) + 66}>
+                    one miss: down, but
+                  </text>
+                  <text x={x(4) + 128} y={y(series[4]) + 92}>
+                    nowhere near zero
+                  </text>
+                </g>
+              )}
             </svg>
           </div>
 
@@ -186,8 +202,8 @@ export function ModelSection() {
                 <dd>chance a wrong answer was a slip</dd>
               </dl>
               <p>
-                This is Bayesian Knowledge Tracing, our baseline. Codify’s model learns these numbers per skill from real
-                student answers.
+                This is Bayesian Knowledge Tracing, our baseline. In Codify these numbers are fitted
+                separately for each skill from students’ answer history.
               </p>
             </details>
           </div>

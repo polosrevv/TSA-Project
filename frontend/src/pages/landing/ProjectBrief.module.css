@@ -23,6 +23,8 @@
 }
 
 .badge {
+  /* Stuck on slightly crooked, like a sticker. */
+  transform: rotate(-3deg);
   padding: 6px 12px;
   border-radius: 12px;
   background: var(--line-yellow);

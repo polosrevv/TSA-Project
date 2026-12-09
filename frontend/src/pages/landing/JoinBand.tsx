@@ -3,7 +3,8 @@ import { Link, useNavigate } from 'react-router'
 import { Button } from '../../components/Button'
 import styles from './JoinBand.module.css'
 
-const providers = ['Google', 'GitHub', 'Clever']
+// Providers Supabase Auth supports out of the box. (Clever needs a district partnership, so it's out.)
+const providers = ['Google', 'GitHub']
 
 export function JoinBand() {
   const [code, setCode] = useState('')
@@ -21,10 +22,10 @@ export function JoinBand() {
     <section className={styles.wrap} aria-labelledby="join-title">
       <div className={styles.band}>
         <h2 id="join-title" className={styles.title}>
-          Ready to make it?
+          Got a class code?
         </h2>
         <p className={styles.sub}>
-          Join your teacher’s class to start reading, practicing, and building. All you need is your class code.
+          Type it in to join your class. If you don’t have an account yet, you’ll make one in the next step.
         </p>
 
         <form className={styles.join} onSubmit={onSubmit}>
@@ -46,7 +47,7 @@ export function JoinBand() {
         </form>
 
         <div className={styles.sso}>
-          <span>or sign up with</span>
+          <span>No code yet? Sign up with</span>
           {providers.map((p) => (
             <Button key={p} to={`/signup?provider=${p.toLowerCase()}`} variant="ghost-light" size="sm">
               {p}
@@ -55,7 +56,7 @@ export function JoinBand() {
         </div>
 
         <Link to="/teach" className={styles.teach}>
-          Teaching a class? Create one
+          Teaching? Create a class
         </Link>
       </div>
     </section>
