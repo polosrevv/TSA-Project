@@ -5,8 +5,8 @@ import styles from './CourseOverview.module.css'
 // lesson's learning cycle on the right (drawn as a transit line), and the unit
 // project below. It mirrors the real flow we'll build: read, check, practice, build.
 //
-// When `play` turns true the card assembles itself and the line runs from the
-// first stop to "You are here". Timing lives in CSS through the --d (delay) variable.
+// On load the card assembles itself while the headline types, then the line runs
+// from the first stop to "You are here". Timing lives in CSS via the --d (delay) variable.
 
 type UnitStatus = 'done' | 'current' | 'upcoming'
 
@@ -34,10 +34,10 @@ const stages: { stop: string; title: string; detail: string; status: string; sta
 
 const d = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties
 
-export function CourseOverview({ play }: { play: boolean }) {
+export function CourseOverview() {
   return (
-    <figure className={styles.card} data-play={play} style={d(0)} aria-label="Preview of a student's course page">
-      <header className={`${styles.header} ${styles.piece}`} style={d(150)}>
+    <figure className={styles.card} style={d(0)} aria-label="Preview of a student's course page">
+      <header className={`${styles.header} ${styles.piece}`} style={d(80)}>
         <div>
           <p className={styles.period}>Period 3</p>
           <p className={styles.course}>Intro to Python</p>
@@ -47,7 +47,7 @@ export function CourseOverview({ play }: { play: boolean }) {
 
       <div className={styles.body}>
         <aside>
-          <p className={`${styles.label} ${styles.piece}`} style={d(250)}>
+          <p className={`${styles.label} ${styles.piece}`} style={d(140)}>
             Units
           </p>
           <ol className={styles.units}>
@@ -55,7 +55,7 @@ export function CourseOverview({ play }: { play: boolean }) {
               <li
                 key={u.n}
                 className={`${styles.unit} ${styles.piece} ${u.status === 'current' ? styles.unitCurrent : ''}`}
-                style={d(300 + i * 80)}
+                style={d(180 + i * 50)}
               >
                 <span className={styles.unitNum}>{u.n}</span>
                 <span>
@@ -68,7 +68,7 @@ export function CourseOverview({ play }: { play: boolean }) {
         </aside>
 
         <div className={styles.lesson}>
-          <div className={styles.piece} style={d(550)}>
+          <div className={styles.piece} style={d(260)}>
             <p className={styles.label}>Unit 2, lesson 3</p>
             <p className={styles.lessonTitle}>Make it repeat with loops</p>
             <p className={styles.lessonSub}>Read the idea. Check it. Try it. Build something with it.</p>
@@ -79,18 +79,18 @@ export function CourseOverview({ play }: { play: boolean }) {
               <li key={s.stop} className={styles.stage} data-state={s.state}>
                 {/* The transit line: a stop per stage, and a segment to the next stop. */}
                 <div className={styles.track}>
-                  <span className={styles.stop} style={d(1300 + i * 480)} />
-                  <span className={styles.stopName} style={d(1300 + i * 480)}>
+                  <span className={styles.stop} style={d(1150 + i * 420)} />
+                  <span className={styles.stopName} style={d(1150 + i * 420)}>
                     {s.stop}
                   </span>
                   {s.state === 'current' && (
-                    <span className={styles.here} style={d(1300 + i * 480 + 150)}>
+                    <span className={styles.here} style={d(1150 + i * 420 + 150)}>
                       You are here
                     </span>
                   )}
-                  {i < stages.length - 1 && <span className={styles.segment} style={d(1350 + i * 480)} />}
+                  {i < stages.length - 1 && <span className={styles.segment} style={d(1200 + i * 420)} />}
                 </div>
-                <div className={`${styles.stageCard} ${styles.piece}`} style={d(700 + i * 90)}>
+                <div className={`${styles.stageCard} ${styles.piece}`} style={d(340 + i * 60)}>
                   <span className={styles.stageTitle}>{s.title}</span>
                   <span className={styles.small}>{s.detail}</span>
                   <span className={`${styles.small} ${styles.status}`}>{s.status}</span>
@@ -99,7 +99,7 @@ export function CourseOverview({ play }: { play: boolean }) {
             ))}
           </ol>
 
-          <div className={`${styles.project} ${styles.piece}`} style={d(1100)}>
+          <div className={`${styles.project} ${styles.piece}`} style={d(580)}>
             <div>
               <p className={styles.projectEyebrow}>Unit 2 project</p>
               <p className={styles.projectTitle}>Build an interactive quiz</p>

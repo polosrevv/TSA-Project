@@ -9,12 +9,13 @@ const LINES = ['Learn it. Practice it.', 'Make it your own.']
 const TOTAL = LINES.join('').length
 // Index of each line's first character within the whole headline.
 const STARTS = LINES.map((_, i) => LINES.slice(0, i).join('').length)
-const CHAR_MS = 34
+const CHAR_MS = 28
 
-// The page's one orchestrated moment:
-//   1. the headline types itself like code in an editor
-//   2. the subcopy and buttons appear
-//   3. the course card assembles and its transit line runs to "You are here"
+// The page's one orchestrated moment, all starting on load so the page is never empty:
+//   - the headline types itself like code in an editor
+//   - meanwhile the course card assembles under it
+//   - last, the card's transit line runs to "You are here"
+// The subcopy and buttons are visible from the first frame.
 // With reduced motion, everything is shown in its final state immediately.
 export function Hero() {
   const [typed, setTyped] = useState(() => (prefersReducedMotion() ? TOTAL : 0))
@@ -27,7 +28,7 @@ export function Hero() {
   }, [typed, done])
 
   return (
-    <section className={styles.hero} data-play={done}>
+    <section className={styles.hero}>
       {/* Screen readers get the whole headline at once; the typed characters are visual only. */}
       <h1 className={styles.headline} aria-label={LINES.join(' ')}>
         {LINES.map((line, li) => {
@@ -64,7 +65,7 @@ export function Hero() {
         </p>
       </div>
 
-      <CourseOverview play={done} />
+      <CourseOverview />
     </section>
   )
 }

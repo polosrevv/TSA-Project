@@ -12,7 +12,7 @@
   --unit-line: var(--line-blue);
 }
 
-/* ---------- Assembly: every .piece rises in after its --d delay ---------- */
+/* ---------- Assembly on load: every .piece rises in after its --d delay ---------- */
 
 .card,
 .piece,
@@ -22,16 +22,6 @@
 .segment {
   animation-delay: var(--d, 0ms);
   animation-fill-mode: both;
-  animation-play-state: paused;
-}
-
-.card[data-play='true'],
-.card[data-play='true'] .piece,
-.card[data-play='true'] .stop,
-.card[data-play='true'] .stopName,
-.card[data-play='true'] .here,
-.card[data-play='true'] .segment {
-  animation-play-state: running;
 }
 
 .card {
