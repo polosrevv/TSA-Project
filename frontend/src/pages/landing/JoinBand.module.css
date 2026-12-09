@@ -1,5 +1,26 @@
 .wrap {
+  position: relative;
   padding: 40px var(--page-pad) 96px;
+}
+
+/* End of the line: the route down the page terminates at sign-up. */
+.wrap::before {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: calc(var(--page-pad) / 2 - 14px);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 6px solid var(--line-green);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+@media (max-width: 1100px) {
+  .wrap::before {
+    display: none;
+  }
 }
 
 .band {

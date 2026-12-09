@@ -1,5 +1,7 @@
 import { useState } from 'react'
-import { useInView } from '../../hooks/motion'
+import type { CSSProperties } from 'react'
+import { RouteRail } from '../../components/RouteRail'
+import { useInView, useScrollProgress } from '../../hooks/motion'
 import { params, trace } from './bktDemo'
 import { band, bandLabel, READY_AT } from './mastery'
 import styles from './ModelSection.module.css'
@@ -48,6 +50,7 @@ export function ModelSection() {
   const [answers, setAnswers] = useState<boolean[]>(PRESET)
   const [run, setRun] = useState(0) // bumps on reset so the line redraws
   const [ref, inView] = useInView<HTMLDivElement>(0.4)
+  const sectionRef = useScrollProgress<HTMLElement>()
 
   const series = trace(answers)
   const current = series[series.length - 1]
@@ -64,7 +67,14 @@ export function ModelSection() {
   const delay = (i: number) => (run === 0 && i <= PRESET.length ? i * 160 : 0)
 
   return (
-    <section id="the-model" className={styles.section} aria-labelledby="the-model-title">
+    <section
+      ref={sectionRef}
+      id="the-model"
+      className={styles.section}
+      style={{ '--line': 'var(--line-red)' } as CSSProperties}
+      aria-labelledby="the-model-title"
+    >
+      <RouteRail dark />
       <div className={styles.inner}>
         <div className={styles.head}>
           <div>

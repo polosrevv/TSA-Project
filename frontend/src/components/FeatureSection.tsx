@@ -1,5 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 import checkIcon from '../assets/icons/stop-done.svg'
+import { useScrollProgress } from '../hooks/motion'
+import { RouteRail } from './RouteRail'
 import styles from './FeatureSection.module.css'
 
 type Line = 'blue' | 'yellow' | 'green' | 'red'
@@ -22,13 +24,16 @@ type Props = {
 
 // The landing page's three "copy + demo" sections share this layout.
 export function FeatureSection({ id, label, line, titleLines, body, points, demo, demoSide, background }: Props) {
+  const ref = useScrollProgress<HTMLElement>()
   return (
     <section
+      ref={ref}
       id={id}
       className={`${styles.section} ${styles[background]} ${demoSide === 'right' ? styles.demoRight : ''} ${demoSide === 'below' ? styles.stacked : ''}`}
       style={{ '--line': `var(--line-${line})` } as CSSProperties}
       aria-labelledby={`${id}-title`}
     >
+      <RouteRail />
       <div className={styles.inner}>
         <div className={styles.demo}>{demo}</div>
         <div className={styles.copy}>

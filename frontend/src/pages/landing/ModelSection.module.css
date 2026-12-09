@@ -1,6 +1,7 @@
 /* Dark band in the middle of the page: the one place the page changes colour,
    because this is the part that makes Codify different. */
 .section {
+  position: relative;
   --muted-dark: #a7abb3;
   --rule-dark: #353841;
   padding: 112px var(--page-pad);
