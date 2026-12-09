@@ -343,6 +343,11 @@
   .side {
     padding: 16px;
   }
+  /* The SVG scales down about 2x on phones, so its text is set larger to stay readable. */
+  .axis,
+  .readyText {
+    font-size: 22px;
+  }
   .big {
     font-size: 48px;
   }

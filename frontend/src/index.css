@@ -27,6 +27,17 @@ p {
   margin: 0;
 }
 
+/* Even line lengths in headings (no lone word on the last line). */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
 a {
   color: inherit;
   text-decoration: none;

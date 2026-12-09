@@ -408,7 +408,8 @@
   }
   .header {
     flex-direction: column;
-    gap: 12px;
+    align-items: flex-start;
+    gap: 10px;
   }
   .project {
     flex-direction: column;
@@ -417,7 +418,15 @@
 }
 
 @media (max-width: 480px) {
-  .stages {
-    grid-template-columns: 1fr;
+  /* Two stages per row still fits; the pulsing stop alone marks where you are. */
+  .here {
+    display: none;
+  }
+  .stageCard {
+    height: auto;
+    min-height: 104px;
+  }
+  .stageTitle {
+    font-size: 14.5px;
   }
 }

@@ -15,6 +15,12 @@ const steps: { id: Step; label: string }[] = [
 
 const STEP_MS = 3000
 
+const cards: Record<Step, { icon: string; label: string; text: string }> = {
+  run: { icon: '▶', label: 'Running your code', text: 'Checking it against 2 tests. One of them fails.' },
+  hint: { icon: '!', label: 'Hint from your tutor', text: 'Your loop stops one step early. Look at where range() ends.' },
+  fix: { icon: '✓', label: 'All tests pass', text: 'Your loop now visits every number. Next stop: the guessing game project.' },
+}
+
 // Keywords are highlighted yellow, as in the design.
 const K = ({ children }: { children: string }) => <span className={styles.kw}>{children}</span>
 
@@ -66,11 +72,14 @@ export function CodeEditorDemo() {
         </div>
       </div>
 
-      <div className={`${styles.hint} ${step === 'hint' ? styles.hintVisible : ''}`} aria-hidden={step !== 'hint'}>
-        <span className={styles.bullet}>!</span>
+      {/* One card under the editor narrates each step; keyed by step so it re-animates on change. */}
+      <div key={step} className={`${styles.hint} ${styles[`card_${step}`]}`} aria-live="polite">
+        <span className={styles.bullet} aria-hidden="true">
+          {cards[step].icon}
+        </span>
         <div>
-          <p className={styles.hintLabel}>Hint from your tutor</p>
-          <p className={styles.hintText}>Your loop stops one step early. Look at where range() ends.</p>
+          <p className={styles.hintLabel}>{cards[step].label}</p>
+          <p className={styles.hintText}>{cards[step].text}</p>
         </div>
       </div>
 

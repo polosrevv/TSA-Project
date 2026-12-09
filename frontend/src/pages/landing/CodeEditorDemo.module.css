@@ -135,14 +135,25 @@
   border: 2px solid var(--ink);
   border-radius: 16px;
   box-shadow: var(--shadow-sm);
-  opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 250ms ease, transform 250ms ease;
+  animation: cardIn 260ms ease-out;
 }
 
-.hintVisible {
-  opacity: 1;
-  transform: none;
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* The bullet takes the colour of what just happened. */
+.card_run .bullet {
+  background: var(--line-blue);
+  color: var(--on-ink);
+}
+
+.card_fix .bullet {
+  background: var(--line-green);
+  color: var(--on-ink);
 }
 
 .bullet {
