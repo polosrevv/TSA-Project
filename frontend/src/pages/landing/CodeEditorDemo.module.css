@@ -30,10 +30,20 @@
   border-radius: 8px;
   background: var(--line-yellow);
   color: var(--ink);
-  font-family: var(--font-mono);
   font-weight: 700;
-  font-size: 11px;
-  letter-spacing: 0.66px;
+  font-size: 12px;
+}
+
+/* Brief "press" when the demo runs the code. */
+.running {
+  animation: press 400ms ease-out;
+}
+
+@keyframes press {
+  40% {
+    transform: scale(0.9);
+    box-shadow: 0 0 0 4px rgb(245 183 0 / 40%);
+  }
 }
 
 .code {
@@ -87,10 +97,8 @@
 }
 
 .testsLabel {
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: 11px;
-  letter-spacing: 1.1px;
+  font-weight: 600;
+  font-size: 13px;
 }
 
 .test {
@@ -151,10 +159,8 @@
 }
 
 .hintLabel {
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: 11px;
-  letter-spacing: 0.88px;
+  font-weight: 600;
+  font-size: 13px;
   color: var(--muted);
 }
 

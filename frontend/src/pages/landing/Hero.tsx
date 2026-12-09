@@ -1,31 +1,70 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { Button } from '../../components/Button'
+import { prefersReducedMotion } from '../../hooks/motion'
 import { CourseOverview } from './CourseOverview'
 import styles from './Hero.module.css'
 
+const LINES = ['Learn it. Practice it.', 'Make it your own.']
+const TOTAL = LINES.join('').length
+// Index of each line's first character within the whole headline.
+const STARTS = LINES.map((_, i) => LINES.slice(0, i).join('').length)
+const CHAR_MS = 34
+
+// The page's one orchestrated moment:
+//   1. the headline types itself like code in an editor
+//   2. the subcopy and buttons appear
+//   3. the course card assembles and its transit line runs to "You are here"
+// With reduced motion, everything is shown in its final state immediately.
 export function Hero() {
+  const [typed, setTyped] = useState(() => (prefersReducedMotion() ? TOTAL : 0))
+  const done = typed >= TOTAL
+
+  useEffect(() => {
+    if (done) return
+    const id = setTimeout(() => setTyped((n) => n + 1), CHAR_MS)
+    return () => clearTimeout(id)
+  }, [typed, done])
+
   return (
-    <section className={styles.hero}>
-      <h1 className={styles.headline}>
-        <span>Learn it. Practice it.</span>
-        <span>Make it your own.</span>
+    <section className={styles.hero} data-play={done}>
+      {/* Screen readers get the whole headline at once; the typed characters are visual only. */}
+      <h1 className={styles.headline} aria-label={LINES.join(' ')}>
+        {LINES.map((line, li) => {
+          const start = STARTS[li]
+          return (
+            <span key={line} className={styles.line} aria-hidden="true">
+              {[...line].map((ch, i) => (
+                <span key={i} className={start + i < typed ? undefined : styles.hidden}>
+                  {/* Caret sits right before the next character to be typed. */}
+                  {start + i === typed && <span className={styles.caret} />}
+                  {ch}
+                </span>
+              ))}
+              {/* When finished, the caret rests after the last character. */}
+              {done && li === LINES.length - 1 && <span className={`${styles.caret} ${styles.caretDone}`} />}
+            </span>
+          )
+        })}
       </h1>
-      <p className={styles.sub}>
-        Classroom environment for coding, from the first reading to the final build. Read, check your understanding,
-        practice live, then put your skills to work in projects. All with AI assistance
-      </p>
-      <div className={styles.ctas}>
-        <Button to="/signup" arrow>
-          Sign up free
-        </Button>
-        <Button to="/join" variant="secondary">
-          I have a class code
-        </Button>
+
+      <div className={styles.after}>
+        <p className={styles.sub}>
+          A classroom for learning to code, from the first reading to the final build. Read, check your understanding,
+          practice live, then put your skills to work in projects, with an AI tutor when you get stuck.
+        </p>
+        <div className={styles.ctas}>
+          <Button to="/signup">Sign up free</Button>
+          <Button to="/join" variant="secondary">
+            I have a class code
+          </Button>
+        </div>
+        <p className={styles.login}>
+          Already have an account? <Link to="/login">Log in</Link>
+        </p>
       </div>
-      <p className={styles.login}>
-        Already have an account? <Link to="/login">Log in</Link>
-      </p>
-      <CourseOverview />
+
+      <CourseOverview play={done} />
     </section>
   )
 }

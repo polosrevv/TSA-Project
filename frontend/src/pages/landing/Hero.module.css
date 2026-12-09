@@ -16,6 +16,64 @@
   letter-spacing: -0.045em;
 }
 
+.line {
+  white-space: pre;
+}
+
+/* Untyped characters keep their space so nothing shifts while typing. */
+.hidden {
+  visibility: hidden;
+}
+
+.caret {
+  position: relative;
+  visibility: visible;
+}
+
+.caret::after {
+  content: '';
+  position: absolute;
+  left: 0.04em;
+  top: 0.1em;
+  bottom: 0.06em;
+  width: 0.07em;
+  background: var(--line-blue);
+}
+
+/* Once typing ends the caret blinks a few times, then goes away. */
+.caretDone::after {
+  animation: blink 1s steps(1) 3 forwards;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.after {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.hero[data-play='true'] .after {
+  animation: rise 500ms ease-out forwards;
+}
+
+@keyframes rise {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .sub {
   max-width: 660px;
   font-size: 19px;
@@ -33,7 +91,6 @@
 .login {
   font-size: 15px;
   color: var(--muted);
-  /* The design has a 12px spacer frame + 24px gap before the course card. */
   margin-bottom: 12px;
 }
 
@@ -52,9 +109,12 @@
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
   .headline {
     font-size: 40px;
+  }
+  .line {
+    white-space: normal;
   }
   .sub {
     font-size: 17px;

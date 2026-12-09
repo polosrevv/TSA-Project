@@ -40,7 +40,7 @@ export function JoinBand() {
             autoComplete="off"
             spellCheck={false}
           />
-          <Button type="submit" variant="accent" arrow>
+          <Button type="submit" variant="accent">
             Join class
           </Button>
         </form>
@@ -55,7 +55,7 @@ export function JoinBand() {
         </div>
 
         <Link to="/teach" className={styles.teach}>
-          Teaching a class? Create one →
+          Teaching a class? Create one
         </Link>
       </div>
     </section>

@@ -38,11 +38,11 @@ export function DashboardDemo() {
     <div className={styles.card} aria-label="Preview of the teacher dashboard">
       <header className={styles.header}>
         <div>
-          <p className={styles.className}>Period 3 · Intro to Python</p>
-          <p className={styles.meta}>24 students · 3 need a look</p>
+          <p className={styles.className}>Intro to Python, period 3</p>
+          <p className={styles.meta}>24 students, 3 need a look</p>
         </div>
         <p className={styles.code}>
-          <span className={styles.codeLabel}>CLASS CODE</span>
+          <span className={styles.codeLabel}>Class code</span>
           <span className={styles.codeValue}>PYTH-4821</span>
         </p>
       </header>
@@ -55,7 +55,7 @@ export function DashboardDemo() {
               <div className={styles.student}>
                 <p className={styles.name}>
                   {r.name}
-                  {r.stuck && <span className={styles.stuckPill}>STUCK</span>}
+                  {r.stuck && <span className={styles.stuckPill}>Stuck</span>}
                 </p>
                 <p className={styles.skill}>{r.skill}</p>
               </div>
@@ -72,7 +72,7 @@ export function DashboardDemo() {
               </div>
 
               <div className={styles.suggestion}>
-                <p className={styles.suggestLabel}>MODEL SUGGESTS</p>
+                <p className={styles.suggestLabel}>Model suggests</p>
                 <p className={styles.suggestText}>{r.suggestion}</p>
               </div>
 

@@ -35,10 +35,6 @@
   color: var(--on-ink);
 }
 
-.primary .arrow {
-  color: var(--line-yellow);
-}
-
 .secondary {
   background: var(--surface);
   border-color: var(--ink);

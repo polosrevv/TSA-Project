@@ -6,7 +6,7 @@ export function Footer() {
     <footer className={styles.footer}>
       <p className={styles.brand}>
         <span className={styles.logo}>codify</span>
-        <span className={styles.tag}>A TSA Software Development project · 2027</span>
+        <span className={styles.tag}>A TSA Software Development project, 2027</span>
       </p>
       <nav aria-label="Footer" className={styles.links}>
         {sectionLinks.map((l) => (

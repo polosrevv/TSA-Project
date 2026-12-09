@@ -20,7 +20,8 @@ export default function Landing() {
           background="paper"
           demoSide="left"
           demo={<CodeEditorDemo />}
-          eyebrow="LEARN BY DOING"
+          label="Learn by doing"
+          line="blue"
           titleLines={['Write code.', 'Your pace.']}
           body="Put each reading into practice. Write and run Python in the browser, get instant test results, and use a tutor hint when you need help before building your lesson project."
           points={[
@@ -34,7 +35,8 @@ export default function Landing() {
           background="surface"
           demoSide="right"
           demo={<ProjectBrief />}
-          eyebrow="BUILD ON WHAT YOU KNOW"
+          label="Build on what you know"
+          line="yellow"
           titleLines={['Small projects.', 'Bigger possibilities.']}
           body="Each lesson ends with a project using its new skills. Unit projects go further, combining everything from that unit with concepts from earlier ones."
           points={[
@@ -48,7 +50,8 @@ export default function Landing() {
           background="paper"
           demoSide="left"
           demo={<DashboardDemo />}
-          eyebrow="FOR TEACHERS"
+          label="For teachers"
+          line="green"
           titleLines={['Your classroom.', 'Your direction.']}
           body="Codify assists, it does not replace you. Assign lessons and projects, see who needs help, and review the model’s suggestions. You decide what happens next."
           points={[

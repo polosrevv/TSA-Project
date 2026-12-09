@@ -1,10 +1,15 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import checkIcon from '../assets/icons/stop-done.svg'
 import styles from './FeatureSection.module.css'
 
+type Line = 'blue' | 'yellow' | 'green' | 'red'
+
 type Props = {
   id: string
-  eyebrow: string
+  /** Short name of the section, shown next to a route bullet in its line colour. */
+  label: string
+  /** Each section is a "line" on the transit map; its colour also tints the demo. */
+  line: Line
   /** Each string renders on its own line, matching the two-line headings in the design. */
   titleLines: string[]
   body: string
@@ -15,20 +20,24 @@ type Props = {
 }
 
 // The landing page's three "copy + demo" sections share this layout.
-export function FeatureSection({ id, eyebrow, titleLines, body, points, demo, demoSide, background }: Props) {
+export function FeatureSection({ id, label, line, titleLines, body, points, demo, demoSide, background }: Props) {
   return (
     <section
       id={id}
       className={`${styles.section} ${styles[background]} ${demoSide === 'right' ? styles.demoRight : ''}`}
+      style={{ '--line': `var(--line-${line})` } as CSSProperties}
       aria-labelledby={`${id}-title`}
     >
       <div className={styles.inner}>
         <div className={styles.demo}>{demo}</div>
         <div className={styles.copy}>
-          <p className={styles.eyebrow}>{eyebrow}</p>
+          <p className={styles.label}>
+            <span className={styles.bullet} aria-hidden="true" />
+            {label}
+          </p>
           <h2 id={`${id}-title`} className={styles.title}>
-            {titleLines.map((line) => (
-              <span key={line}>{line}</span>
+            {titleLines.map((t) => (
+              <span key={t}>{t}</span>
             ))}
           </h2>
           <p className={styles.body}>{body}</p>

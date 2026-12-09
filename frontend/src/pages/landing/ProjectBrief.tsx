@@ -3,16 +3,18 @@ import styles from './ProjectBrief.module.css'
 // Example cumulative unit project: shows how a project combines skills from the
 // current unit with skills from earlier units.
 const sources = [
-  { label: 'FROM UNIT 01', skills: 'Variables · Strings · Input', use: 'Store questions and player answers' },
-  { label: 'FROM UNIT 02', skills: 'Conditionals · Loops', use: 'Check answers and repeat rounds' },
+  { label: 'From unit 1', skills: 'Variables, strings, input', use: 'Store questions and player answers' },
+  { label: 'From unit 2', skills: 'Conditionals and loops', use: 'Check answers and repeat rounds' },
 ]
+
+const steps = ['Plan', 'Build', 'Test', 'Submit for review']
 
 export function ProjectBrief() {
   return (
     <article className={styles.brief} aria-label="Example unit project brief">
       <header className={styles.header}>
-        <p className={styles.eyebrow}>UNIT 02 / PROJECT BRIEF</p>
-        <p className={styles.badge}>TEACHER ASSIGNED</p>
+        <p className={styles.eyebrow}>Unit 2 project</p>
+        <p className={styles.badge}>Assigned by your teacher</p>
       </header>
       <h3 className={styles.title}>Build an interactive quiz</h3>
       <p className={styles.sub}>
@@ -29,8 +31,12 @@ export function ProjectBrief() {
           </div>
         ))}
       </div>
-      <p className={styles.eyebrow}>ONE PROJECT. EVERYTHING CONNECTED.</p>
-      <p className={styles.flow}>Plan → Build → Test → Submit for review</p>
+      {/* The project's own route: four stops on a small yellow line. */}
+      <ol className={styles.route} aria-label="Project steps">
+        {steps.map((s) => (
+          <li key={s}>{s}</li>
+        ))}
+      </ol>
       <p className={styles.note}>Feedback from your teacher guides the next revision.</p>
     </article>
   )

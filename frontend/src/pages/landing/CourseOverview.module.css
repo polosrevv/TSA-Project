@@ -9,18 +9,59 @@
   box-shadow: var(--shadow-ink);
   text-align: left;
   line-height: 1.35;
+  --unit-line: var(--line-blue);
 }
 
-.mono {
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: 12px;
-  color: var(--muted);
+/* ---------- Assembly: every .piece rises in after its --d delay ---------- */
+
+.card,
+.piece,
+.stop,
+.stopName,
+.here,
+.segment {
+  animation-delay: var(--d, 0ms);
+  animation-fill-mode: both;
+  animation-play-state: paused;
 }
 
-.label {
-  font-size: 11px;
+.card[data-play='true'],
+.card[data-play='true'] .piece,
+.card[data-play='true'] .stop,
+.card[data-play='true'] .stopName,
+.card[data-play='true'] .here,
+.card[data-play='true'] .segment {
+  animation-play-state: running;
 }
+
+.card {
+  animation-name: cardIn;
+  animation-duration: 600ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.piece {
+  animation-name: pieceIn;
+  animation-duration: 420ms;
+  animation-timing-function: ease-out;
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+    box-shadow: 0 0 0 0 var(--ink);
+  }
+}
+
+@keyframes pieceIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* ---------- Header ---------- */
 
 .header {
   display: flex;
@@ -30,21 +71,30 @@
   border-bottom: 1px solid var(--rule);
 }
 
+.period {
+  font-size: 13px;
+  color: var(--muted);
+}
+
 .course {
-  margin-top: 4px;
+  margin-top: 2px;
   font-size: 19px;
   font-weight: 700;
 }
 
 .badge {
   margin-top: 3px;
-  padding: 8px 15px;
-  min-width: 208px;
+  padding: 7px 14px;
   border-radius: 12px;
   background: var(--paper);
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: 11px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
 }
 
 .body {
@@ -61,33 +111,40 @@
   padding: 0;
 }
 
+/* ---------- Units ---------- */
+
 .units {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin-top: 15px;
+  margin-top: 12px;
 }
 
 .unit {
   display: flex;
-  gap: 7px;
+  gap: 10px;
   height: 67px;
-  padding: 10px 10px 0 12px;
+  padding: 11px 10px 0 12px;
   border-radius: 12px;
   background: var(--paper);
 }
 
 .unitCurrent {
-  background: var(--line-blue);
+  background: var(--unit-line);
   color: var(--on-ink);
 }
 
+/* Round "line bullet" like a transit route marker. */
 .unitNum {
-  width: 26px;
-  padding-top: 2px;
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: 13px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  border: 1.5px solid currentColor;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .unitTitle {
@@ -107,12 +164,14 @@
   color: inherit;
 }
 
+/* ---------- Lesson ---------- */
+
 .lesson {
   min-width: 0;
 }
 
 .lessonTitle {
-  margin-top: 8px;
+  margin-top: 6px;
   font-size: 29px;
   font-weight: 700;
 }
@@ -130,33 +189,152 @@
 }
 
 .stage {
-  position: relative;
   display: flex;
   flex-direction: column;
-  height: 154px;
-  padding: 16px 13px 14px;
-  overflow: hidden;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* ---------- Transit line ---------- */
+
+.track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 26px;
+  padding-left: 6px;
+}
+
+.stop {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 4px solid var(--unit-line);
+  animation-name: stopIn;
+  animation-duration: 260ms;
+  animation-timing-function: cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.stage[data-state='next'] .stop {
+  border-color: var(--rule);
+}
+
+.stage[data-state='current'] .stop {
+  width: 22px;
+  height: 22px;
+  margin-left: -2px;
+  background: var(--unit-line);
+  border-color: var(--ink);
+  border-width: 3px;
+  animation-name: stopIn, pulse;
+  animation-duration: 260ms, 1800ms;
+  animation-delay: var(--d), calc(var(--d) + 300ms);
+  animation-iteration-count: 1, infinite;
+}
+
+@keyframes stopIn {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(36 87 245 / 45%);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 12px rgb(36 87 245 / 0%);
+  }
+}
+
+.stopName {
+  position: relative;
+  z-index: 1;
+  font-size: 13px;
+  font-weight: 700;
+  /* The white backing cuts the line so the name reads like a station label. */
+  padding: 0 8px 0 10px;
+  background: var(--surface);
+  animation-name: pieceIn;
+  animation-duration: 260ms;
+}
+
+.stage[data-state='next'] .stopName {
+  color: var(--muted);
+}
+
+.here {
+  position: relative;
+  z-index: 1;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  animation-name: hereIn;
+  animation-duration: 300ms;
+  animation-timing-function: ease-out;
+}
+
+@keyframes hereIn {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+}
+
+/* Segment runs from this stop's centre to the next stop's centre (one column + gap). */
+.segment {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  width: calc(100% + 15px);
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 3px;
+  background: var(--unit-line);
+  transform-origin: left center;
+  animation-name: lineIn;
+  animation-duration: 460ms;
+  animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+}
+
+/* The stretch you haven't travelled yet is dashed. */
+.stage[data-state='current'] .segment {
+  background: repeating-linear-gradient(90deg, var(--rule) 0 10px, transparent 10px 16px);
+}
+
+@keyframes lineIn {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* ---------- Stage cards ---------- */
+
+.stageCard {
+  display: flex;
+  flex-direction: column;
+  height: 128px;
+  padding: 14px 13px;
   background: var(--surface);
   border: 1px solid var(--rule);
   border-radius: 12px;
 }
 
-/* 5px coloured accent along the top edge. */
-.stage::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 5px;
-  background: var(--accent);
-}
-
-.stageCurrent {
+.stage[data-state='current'] .stageCard {
   background: var(--paper);
-  border-color: var(--ink);
+  border: 1.5px solid var(--ink);
 }
 
 .stageTitle {
-  margin-top: 11px;
   font-size: 17px;
   font-weight: 700;
   min-height: 46px;
@@ -167,14 +345,16 @@
   color: var(--muted);
 }
 
-.small:last-child {
+.status {
   margin-top: auto;
 }
 
-.stageAction {
+.stage[data-state='current'] .status {
   font-weight: 700;
   color: var(--ink);
 }
+
+/* ---------- Unit project ---------- */
 
 .project {
   display: flex;
@@ -189,13 +369,13 @@
 }
 
 .projectEyebrow {
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--line-yellow);
 }
 
 .projectTitle {
-  margin-top: 6px;
+  margin-top: 4px;
   font-size: 22px;
   font-weight: 700;
 }
@@ -206,8 +386,7 @@
 
 .projectStatus {
   flex-shrink: 0;
-  width: 196px;
-  padding: 9px 12px;
+  padding: 9px 14px;
   border-radius: 12px;
   background: var(--line-yellow);
   color: var(--ink);
@@ -215,9 +394,15 @@
   font-weight: 700;
 }
 
+/* ---------- Smaller screens ---------- */
+
 @media (max-width: 1100px) {
   .stages {
     grid-template-columns: repeat(2, 1fr);
+  }
+  /* In a 2x2 grid the line can't run straight through, so only the stops remain. */
+  .segment {
+    display: none;
   }
 }
 
@@ -228,9 +413,6 @@
   .header {
     flex-direction: column;
     gap: 12px;
-  }
-  .badge {
-    min-width: 0;
   }
   .project {
     flex-direction: column;

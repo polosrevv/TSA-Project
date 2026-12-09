@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
+import { prefersReducedMotion, useInView } from '../../hooks/motion'
 import styles from './CodeEditorDemo.module.css'
 
 // Animated demo of the practice flow: run the code → a test fails → a tutor hint
@@ -13,31 +14,33 @@ const steps: { id: Step; label: string }[] = [
 ]
 
 const STEP_MS = 3000
-const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // Keywords are highlighted yellow, as in the design.
 const K = ({ children }: { children: string }) => <span className={styles.kw}>{children}</span>
 
 export function CodeEditorDemo() {
-  const [step, setStep] = useState<Step>('hint')
-  const [autoplay, setAutoplay] = useState(() => !prefersReducedMotion())
+  // Starts on "Run" and only plays once scrolled into view, so the visitor sees the whole story.
+  const [ref, inView] = useInView<HTMLDivElement>()
+  const reduced = prefersReducedMotion()
+  const [step, setStep] = useState<Step>(reduced ? 'hint' : 'run')
+  const [autoplay, setAutoplay] = useState(!reduced)
 
   useEffect(() => {
-    if (!autoplay) return
+    if (!autoplay || !inView) return
     const id = setInterval(() => {
       setStep((s) => steps[(steps.findIndex((x) => x.id === s) + 1) % steps.length].id)
     }, STEP_MS)
     return () => clearInterval(id)
-  }, [autoplay])
+  }, [autoplay, inView])
 
   const fixed = step === 'fix'
 
   return (
-    <div className={styles.demo}>
+    <div className={styles.demo} ref={ref}>
       <div className={styles.editor}>
         <div className={styles.header}>
-          <span>Loops · Problem 4 of 6</span>
-          <span className={styles.run}>▶ RUN</span>
+          <span>Loops, problem 4 of 6</span>
+          <span className={`${styles.run} ${step === 'run' && inView ? styles.running : ''}`}>▶ Run</span>
         </div>
 
         <pre className={styles.code} aria-label="Python code">
@@ -57,7 +60,7 @@ export function CodeEditorDemo() {
         </pre>
 
         <div className={styles.tests} aria-live="polite">
-          <p className={styles.testsLabel}>TESTS</p>
+          <p className={styles.testsLabel}>Tests</p>
           <TestRow pass call="total([])" result="0" />
           <TestRow pass={fixed} call="total([1, 2, 3, 4])" result={fixed ? '10' : 'expected 10, got 6'} />
         </div>
@@ -66,7 +69,7 @@ export function CodeEditorDemo() {
       <div className={`${styles.hint} ${step === 'hint' ? styles.hintVisible : ''}`} aria-hidden={step !== 'hint'}>
         <span className={styles.bullet}>!</span>
         <div>
-          <p className={styles.hintLabel}>HINT FROM YOUR TUTOR</p>
+          <p className={styles.hintLabel}>Hint from your tutor</p>
           <p className={styles.hintText}>Your loop stops one step early. Look at where range() ends.</p>
         </div>
       </div>
