@@ -1,17 +1,25 @@
+/* The strip reads as one transit line: station signs joined by rail in each
+   unit's colour, sliding past like the view from a train window. */
 .marquee {
+  --gap: 44px;
   overflow: hidden;
   background: var(--ink);
-  padding: 18px 0;
+  padding: 20px 0;
 }
 
 .track {
   display: flex;
   width: max-content;
-  gap: 14px;
   margin: 0;
-  padding: 0 0 0 24px;
+  padding: 0;
   list-style: none;
-  animation: scroll 40s linear infinite;
+  animation: scroll 50s linear infinite;
+}
+
+/* Signs fade in and out at the edges instead of being cut off. The mask sits on a
+   non-moving wrapper so the fade stays put while the signs slide through it. */
+.window {
+  mask-image: linear-gradient(90deg, transparent, #000 90px, #000 calc(100% - 90px), transparent);
 }
 
 .marquee:hover .track {
@@ -19,24 +27,41 @@
 }
 
 .sign {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 9px 16px 9px 10px;
-  border: 1.5px solid var(--on-ink);
-  border-radius: 10px;
+  /* Spacing is a margin (not flex gap) so two copies of the list are exactly
+     twice one copy, which keeps the loop seamless. */
+  margin-right: var(--gap);
+  padding: 9px 18px 9px 9px;
+  border: 2px solid var(--on-ink);
+  border-radius: 100px;
+  background: var(--ink);
   color: var(--on-ink);
   font-size: 16px;
   font-weight: 600;
   white-space: nowrap;
 }
 
+/* Rail into this station from the previous one, in this station's line colour. */
+.sign::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: calc(var(--gap) + 2px);
+  height: 6px;
+  margin-top: -3px;
+  background: var(--line);
+}
+
 /* Round route bullet in the unit's line colour, like a subway line marker. */
 .bullet {
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   background: var(--line);
   color: var(--on-line);
@@ -50,8 +75,7 @@
 }
 
 @keyframes scroll {
-  /* -50% minus half the gap keeps the two copies perfectly aligned. */
   to {
-    transform: translateX(calc(-50% - 7px));
+    transform: translateX(-50%);
   }
 }

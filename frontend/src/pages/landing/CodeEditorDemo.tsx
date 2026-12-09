@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { prefersReducedMotion, useInView } from '../../hooks/motion'
+import { Icon, type IconName } from '../../components/Icon'
 import styles from './CodeEditorDemo.module.css'
 
 // Animated demo of the practice flow: run the code → a test fails → a tutor hint
@@ -15,14 +16,14 @@ const steps: { id: Step; label: string }[] = [
 
 const STEP_MS = 3000
 
-const cards: Record<Step, { icon: string; label: string; text: string }> = {
-  run: { icon: '▶', label: 'Running your code', text: 'Checking it against 2 tests. The second one fails.' },
+const cards: Record<Step, { icon: IconName; label: string; text: string }> = {
+  run: { icon: 'play', label: 'Running your code', text: 'Checking it against 2 tests. The second one fails.' },
   hint: {
-    icon: '!',
+    icon: 'hint',
     label: 'Hint from your tutor',
     text: 'Try n = 4 by hand. Which numbers does your loop actually add? range() stops before its end number.',
   },
-  fix: { icon: '✓', label: 'Both tests pass', text: 'range(1, n + 1) includes n, so 1 + 2 + 3 + 4 = 10. Nice.' },
+  fix: { icon: 'check', label: 'Both tests pass', text: 'range(1, n + 1) includes n, so 1 + 2 + 3 + 4 = 10. Nice.' },
 }
 
 // Keywords are highlighted yellow, as in the design.
@@ -63,7 +64,7 @@ export function CodeEditorDemo() {
             onClick={() => goTo(nextStep.id)}
             aria-label={`Run: go to step ${steps.indexOf(nextStep) + 1}, ${nextStep.label}`}
           >
-            ▶ Run
+            <Icon name="play" /> Run
           </button>
         </div>
 
@@ -88,7 +89,7 @@ export function CodeEditorDemo() {
       {/* One card under the editor narrates each step; keyed by step so it re-animates on change. */}
       <div key={step} className={`${styles.hint} ${styles[`card_${step}`]}`} aria-live="polite">
         <span className={styles.bullet} aria-hidden="true">
-          {cards[step].icon}
+          <Icon name={cards[step].icon} size={16} />
         </span>
         <div>
           <p className={styles.hintLabel}>{cards[step].label}</p>

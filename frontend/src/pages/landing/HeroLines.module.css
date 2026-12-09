@@ -1,0 +1,71 @@
+.lines {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 560px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Each line draws itself in from the page edge, one after another. */
+.route {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: draw 1100ms cubic-bezier(0.5, 0, 0.2, 1) forwards;
+  animation-delay: calc(var(--i) * 120ms);
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.stop {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 3;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pop 260ms cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  animation-delay: calc(700ms + var(--i) * 120ms);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+}
+
+.label {
+  fill: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  animation: fade 400ms ease-out both;
+  animation-delay: calc(900ms + var(--i) * 120ms);
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.train {
+  fill: var(--ink);
+  stroke: var(--paper);
+  stroke-width: 2;
+}
+
+/* Only on wide screens: narrower ones don't have room beside the headline. */
+@media (max-width: 1100px) {
+  .lines {
+    display: none;
+  }
+}

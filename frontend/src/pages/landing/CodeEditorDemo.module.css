@@ -26,6 +26,9 @@
 }
 
 .run {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   border: none;
   cursor: pointer;
   transition: transform 120ms ease, box-shadow 120ms ease;

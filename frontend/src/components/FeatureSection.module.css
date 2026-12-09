@@ -106,19 +106,39 @@
   padding: 6px 0 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
 }
 
+/* The list is drawn as a short route: a stop per point, joined by the section's line. */
 .points li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  position: relative;
+  padding: 8px 0 8px 36px;
   font-size: 16px;
   font-weight: 500;
 }
 
-.points img {
-  flex-shrink: 0;
+.points li::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: 2px;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin-top: -9px;
+  border-radius: 50%;
+  border: 4px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 0 0 1.5px var(--ink);
+}
+
+.points li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  height: 100%;
+  width: 4px;
+  background: var(--line);
 }
 
 @media (max-width: 1100px) {

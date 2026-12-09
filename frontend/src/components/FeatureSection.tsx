@@ -1,5 +1,4 @@
 import type { CSSProperties, ReactNode } from 'react'
-import checkIcon from '../assets/icons/stop-done.svg'
 import { useScrollProgress } from '../hooks/motion'
 import { RouteRail } from './RouteRail'
 import styles from './FeatureSection.module.css'
@@ -54,10 +53,7 @@ export function FeatureSection({ id, label, line, titleLines, body, points, demo
             {points && (
               <ul className={styles.points}>
                 {points.map((point) => (
-                  <li key={point}>
-                    <img src={checkIcon} width={22} height={22} alt="" />
-                    {point}
-                  </li>
+                  <li key={point}>{point}</li>
                 ))}
               </ul>
             )}

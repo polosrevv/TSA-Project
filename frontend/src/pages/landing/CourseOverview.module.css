@@ -35,18 +35,16 @@
   animation-timing-function: ease-out;
 }
 
+/* Opacity only: transform belongs to the 3D layering below. */
 @keyframes cardIn {
   from {
     opacity: 0;
-    transform: translateY(28px);
-    box-shadow: 0 0 0 0 var(--ink);
   }
 }
 
 @keyframes pieceIn {
   from {
     opacity: 0;
-    transform: translateY(8px);
   }
 }
 
@@ -462,4 +460,67 @@
   .stageTitle {
     font-size: 14.5px;
   }
+}
+
+/* ---------- 3D: the exploded view ----------
+   --e (0..1) is set from JavaScript: 1 = layers floating apart in depth, 0 = flat card.
+   --mx / --my (-1..1) follow the mouse for a slight tilt. Each layer rises by its own
+   --z, multiplied by --e, so a single number drives the whole effect. */
+
+.card {
+  --e: 0;
+  --mx: 0;
+  --my: 0;
+  transform-origin: 50% 35%;
+  transform: perspective(2000px) rotateX(calc(var(--e) * 32deg + var(--my) * -3deg))
+    rotateY(calc(var(--mx) * 4deg)) rotateZ(calc(var(--e) * -5deg)) scale(calc(1 - var(--e) * 0.05));
+  transition: transform 140ms ease-out;
+}
+
+/* Every container between the card and a layer has to keep 3D, or the layers flatten. */
+.card,
+.body,
+.body > aside,
+.units,
+.lesson,
+.stages,
+.stage {
+  transform-style: preserve-3d;
+}
+
+.header,
+.unit,
+.lessonHead,
+.track,
+.stageCard,
+.project {
+  transform: translateZ(calc(var(--e) * var(--z, 0px)));
+  transition: transform 140ms ease-out, box-shadow 140ms ease-out;
+}
+
+/* Depth of each layer. The transit line floats highest: it's the point of the card. */
+.header {
+  --z: 40px;
+}
+.unit {
+  --z: 80px;
+}
+.lessonHead {
+  --z: 110px;
+}
+.project {
+  --z: 130px;
+}
+.stageCard {
+  --z: 190px;
+}
+.track {
+  --z: 270px;
+}
+
+/* Raised layers cast a hard shadow that grows with their height, like the rest of the page. */
+.unit,
+.stageCard,
+.project {
+  box-shadow: calc(var(--e) * 10px) calc(var(--e) * 14px) 0 rgb(22 24 29 / 0.16);
 }
