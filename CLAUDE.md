@@ -67,7 +67,11 @@ add nothing new. Judges reward depth over a long feature list.
 Frontend (`cd frontend`):
 - `npm install`, then `npm run dev` to start the dev server, `npm run build` for type-check + build, `npm run lint`
 
-Backend (`cd backend`): not scaffolded yet (feature 1).
+Backend (`cd backend`):
+- First time: `python -m venv .venv`, then `.venv\Scripts\pip install -r requirements.txt`
+- Run: `.venv\Scripts\fastapi dev app/main.py` (API at http://127.0.0.1:8000, interactive docs at `/docs`)
+
+All frontend → backend calls go through `frontend/src/api/`. TS types there must match the Pydantic models in the backend.
 
 ## Conventions
 
