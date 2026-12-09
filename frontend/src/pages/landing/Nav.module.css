@@ -12,19 +12,44 @@
 
 .logo {
   justify-self: start;
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: -0.72px;
 }
 
 .links {
   display: flex;
-  gap: 36px;
+  gap: 32px;
   font-size: 15px;
   font-weight: 500;
 }
 
-.links a:hover,
+/* Underline grows in the section's line colour: hover previews it, the active section keeps it. */
+.links a {
+  position: relative;
+  padding: 6px 0;
+}
+
+.links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--line);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms ease;
+}
+
+.links a:hover::after,
+.links a.active::after {
+  transform: scaleX(1);
+}
+
+.links a.active {
+  font-weight: 600;
+}
+
 .login:hover {
   text-decoration: underline;
   text-underline-offset: 4px;

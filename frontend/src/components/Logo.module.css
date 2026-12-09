@@ -1,0 +1,22 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32em;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+/* Sized in em so the mark scales with the wordmark. */
+.mark {
+  width: 0.78em;
+  height: 0.78em;
+  border-radius: 50%;
+  border: 0.17em solid var(--line-blue);
+  background: var(--surface);
+  box-shadow: 0 0 0 0.07em var(--ink);
+  transition: transform 200ms ease;
+}
+
+.logo:hover .mark {
+  transform: scale(1.12);
+}

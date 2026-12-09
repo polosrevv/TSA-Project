@@ -1,39 +1,67 @@
 .footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  padding: 36px var(--page-pad);
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.4fr;
+  gap: 48px;
+  padding: 56px var(--page-pad) 64px;
   border-top: 2px solid var(--ink);
 }
 
 .brand {
   display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.logo {
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.6px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
 }
 
 .tag {
+  max-width: 320px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.small {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.heading {
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.col a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.soon {
   font-size: 14px;
   color: var(--muted);
 }
 
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 28px;
-  font-size: 14px;
-  font-weight: 500;
+@media (max-width: 900px) {
+  .footer {
+    grid-template-columns: 1fr 1fr;
+  }
+  .brand {
+    grid-column: 1 / -1;
+  }
 }
 
-.links a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+@media (max-width: 480px) {
+  .footer {
+    grid-template-columns: 1fr;
+  }
 }
