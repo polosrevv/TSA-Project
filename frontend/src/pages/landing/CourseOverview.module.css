@@ -467,16 +467,25 @@
    --mx / --my (-1..1) follow the mouse for a slight tilt. Each layer rises by its own
    --z, multiplied by --e, so a single number drives the whole effect. */
 
+/* A frame that never moves: it holds the perspective and is what the mouse is measured against. */
+.scene {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1252px;
+  perspective: 1600px;
+}
+
 .card {
+  --t: 0;
   --e: 0;
   --mx: 0;
   --my: 0;
-  position: relative;
-  z-index: 1;
   transform-origin: 50% 50%;
-  /* No skew: a straight perspective tilt, leaning toward the cursor. Smoothing happens
-     in JavaScript (useExplode), so there's no CSS transition here to add lag. */
-  transform: perspective(1600px) rotateX(calc(var(--e) * 14deg - var(--my) * 7deg)) rotateY(calc(var(--mx) * 9deg));
+  /* Tilt back (--t) plus a lean toward the cursor (--mx, --my): the side under the
+     cursor dips, like pressing on a card. Smoothing happens in JavaScript, so there's
+     no CSS transition here to add lag. */
+  transform: rotateX(calc(var(--t) * 14deg - var(--my) * 6deg)) rotateY(calc(var(--mx) * 7deg));
 }
 
 /* Every container between the card and a layer has to keep 3D, or the layers flatten. */

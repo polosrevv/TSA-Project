@@ -2,8 +2,6 @@
    the page: ink borders, hard offset shadows, flat colour. */
 
 .floaters {
-  --px: 0;
-  --py: 0;
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -11,12 +9,11 @@
   text-align: left;
 }
 
-/* Positioned from the page centre so they never drift over the headline. Moves
-   opposite to the mouse, by its own depth, so nearer pieces move more. */
+/* Positioned from the page centre so they never sit over the headline. */
 .floater {
   position: absolute;
   top: var(--y);
-  transform: translate(calc(var(--px) * var(--depth) * -1px), calc(var(--py) * var(--depth) * -1px));
+  pointer-events: auto;
 }
 
 .left {
@@ -29,8 +26,23 @@
 
 .piece {
   transform: rotate(var(--tilt));
-  animation: glideIn 700ms cubic-bezier(0.2, 0.9, 0.25, 1) both;
+  transition: transform 220ms cubic-bezier(0.2, 0.9, 0.25, 1);
+  /* backwards (not both): after gliding in, normal styles take over so :hover can move it. */
+  animation: glideIn 700ms cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
   animation-delay: var(--delay);
+}
+
+/* Hover: straighten and lift off the page; its hard shadow grows to match. */
+.piece:hover {
+  transform: translate(-3px, -3px) rotate(0deg);
+}
+
+.piece:hover > * {
+  box-shadow: 8px 8px 0 0 var(--shadow, var(--ink));
+}
+
+.piece > * {
+  transition: box-shadow 220ms cubic-bezier(0.2, 0.9, 0.25, 1);
 }
 
 /* Glide in from the nearest page edge. */
@@ -74,7 +86,8 @@
   color: var(--on-ink);
   font-family: var(--font-mono);
   font-size: 14px;
-  box-shadow: 5px 5px 0 0 var(--line-blue);
+  --shadow: var(--line-blue);
+  box-shadow: 5px 5px 0 0 var(--shadow);
 }
 
 .kw {
@@ -136,7 +149,8 @@
   width: 190px;
   padding: 12px 14px;
   background: var(--surface);
-  box-shadow: 5px 5px 0 0 var(--line-green);
+  --shadow: var(--line-green);
+  box-shadow: 5px 5px 0 0 var(--shadow);
 }
 
 .mastery p {
